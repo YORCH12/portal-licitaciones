@@ -48,3 +48,16 @@
 - Decisión o entregable: Mercado Pago como pasarela inicial y Bunny Stream como video. Ambos tras interfaces (PaymentProvider, VideoProvider) y columnas provider con CHECK, para poder sumar Stripe u otro proveedor de video sin reescribir.
 - Motivo: Mercado Pago encaja con el mercado LATAM; Bunny es capa de video pura, no compite con la gestión de membresías propia y tiene URLs firmadas y DRM opcional.
 - Pendientes: verificar cobertura de suscripciones recurrentes de Mercado Pago por país y método de pago; revisar si el esquema cumple el diseño agnóstico (paso 4 del prompt del agente).
+
+## 2026-10-06: Carril B (tareas 1-3) ejecutado, pendiente validación
+- Contexto: el agente versionó migración, seed, ERD, OpenAPI YAML y ADR 0003 (migration list confirmó que el placeholder 20261004025959 nunca se aplicó). Se añadieron dos migraciones aditivas, aún no aplicadas al remoto.
+- Decisión o entregable: has_active_subscription() sin parámetro (usa auth.uid()); profiles.role como fuente única del rol, inyectada por Custom Access Token Hook como claim user_role; políticas RLS con private.is_admin(); API lee solo user_role. Mercado Pago y Bunny confirmados tras interfaces agnósticas.
+- Motivo: cerrar exposición del estado de suscripción y eliminar la doble fuente de autoridad del rol.
+- Pendientes:
+  - Instalar runtime de contenedores y ejecutar pgTAP (db reset + test db).
+  - Auditar permisos del hook, schema private y política UPDATE de profiles.
+  - Decidir fallo duro vs fallback del hook si falta el perfil.
+  - Migración de proveedores (CHECK, quitar defaults, provider_video_id).
+  - Aplicar al remoto dev en orden y activar el hook en el dashboard.
+  - Unificar OpenAPI YAML/JSON y generar tipos de Supabase.
+  - Hacer push de los 7 commits locales.
