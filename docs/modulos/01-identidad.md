@@ -54,3 +54,7 @@ portal.
   autorización de admin en `private.is_admin()`.
 - 2026-12-21: el inicio del suscriptor saluda a un usuario ficticio de
   demostración (`features/identity/mock.ts`). No hay sesión ni autorización.
+- 2026-12-21: `/app/cuenta` incluye el formulario de datos personales
+  (`features/identity/components/ProfileForm` y `FormField`), validado en el
+  cliente, con el usuario ficticio. `updateProfile` es simulado: no guarda nada
+  y al recargar vuelven los datos de ejemplo. No hay sesión ni autorización.

@@ -11,3 +11,12 @@ const demoUser: User = {
 export async function getDemoUser(): Promise<User> {
   return demoUser;
 }
+
+// No guarda nada: la edición del perfil es simulada.
+export async function updateProfile(input: {
+  name: string;
+  email: string;
+}): Promise<{ ok: true }> {
+  void input;
+  return { ok: true };
+}

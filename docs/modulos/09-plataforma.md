@@ -98,3 +98,8 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
   Server Components y tienen `loading.tsx`, `error.tsx` y, las dinámicas,
   `not-found.tsx`. No se migraron el estado de suscripción vencida del inicio ni
   `RoleGate`: dependen de la sesión (T15). **Las rutas siguen sin protección.**
+- 2026-12-21: con `/app/biblioteca`, `/app/cuenta` y el analizador ya no quedan
+  enlaces del menú del suscriptor en 404. Cada ruta tiene `loading.tsx` y
+  `error.tsx`, y la de resultado, `not-found.tsx`. `/app/cuenta` se compone en
+  `features/platform/components/AccountView` a partir de identidad y
+  suscripciones. **Las rutas siguen sin protección.**
