@@ -5,6 +5,7 @@ import { listPlans } from "@/features/subscriptions/mock";
 
 import { FaqAccordion } from "./FaqAccordion";
 import { PlanSelector } from "./PlanSelector";
+import { ValueSection } from "./ValueSection";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
@@ -27,5 +28,15 @@ describe("FaqAccordion", () => {
     render(<FaqAccordion />);
 
     expect(screen.queryByText(/factura/i)).toBeNull();
+  });
+});
+
+describe("ValueSection", () => {
+  it("separa lo incluido de lo que llegará y no lo mete en el precio", () => {
+    render(<ValueSection />);
+
+    expect(screen.getByText("Incluido en la suscripción")).toBeTruthy();
+    expect(screen.getByText("Próximamente")).toBeTruthy();
+    expect(screen.getByText(/no forma parte del precio/)).toBeTruthy();
   });
 });

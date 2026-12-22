@@ -14,6 +14,10 @@ export function CurriculumSection({ courses }: { courses: Course[] }) {
             Cinco cursos en el orden en que los vas a usar: desde leer las bases
             hasta controlar tu obra ya adjudicada.
           </p>
+          <p className="text-muted-foreground text-sm">
+            Cursos de ejemplo: el número de lecciones y la duración son
+            ilustrativos.
+          </p>
         </div>
         <CourseCarousel courses={courses} />
       </div>

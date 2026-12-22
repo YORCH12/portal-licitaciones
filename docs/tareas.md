@@ -58,7 +58,7 @@ deben usar el integrador, el revisor y el aprobador en esa tarea.
 | R03c | Sección del instructor en la landing con `docs/instructor.md` y su foto; quitar promesas de funciones que no existen | agente | R03b | Solo aparece lo autorizado en `docs/instructor.md`; foto optimizada y sin metadatos; la landing no promete factura ni borrado de documentos; pasan las cuatro comprobaciones | sonnet | hecha |
 | R04 | Rediseñar la navegación del suscriptor (escritorio y móvil) | agente | R03 | Usable a 375, 768 y 1280 px y con teclado | sonnet | hecha |
 | R05 | Prototipo del inicio y del curso como ruta profesional (temario compacto con lecciones siempre abiertas), con progreso, meta semanal y logros discretos simulados | agente | R04 | `/app` y el curso muestran la ruta y la meta semanal; se ve qué hacer a continuación; datos marcados como de ejemplo | opus | hecha |
-| R05b | Sección «Por qué vale la pena» en la landing con `docs/propuesta-valor.md`, separando lo incluido de lo que llegará | agente | R05 | Texto breve y claro; todo lo que no existe va como «Próximamente» y fuera del precio; no promete ganar licitaciones; pasan las cuatro comprobaciones | sonnet | pendiente |
+| R05b | Sección «Por qué vale la pena» en la landing con `docs/propuesta-valor.md`, separando lo incluido de lo que llegará | agente | R05 | Texto breve y claro; todo lo que no existe va como «Próximamente» y fuera del precio; no promete ganar licitaciones; pasan las cuatro comprobaciones | sonnet | hecha |
 | R06 | Probar el prototipo y aprobarlo | tú | R05 | Tu visto bueno antes de extenderlo | | pendiente |
 | R07 | Lección y aula: video, recursos, marcar como vista y cierre breve al completar | agente | R06 | Respeta `prefers-reduced-motion`; pasan las cuatro comprobaciones | sonnet | pendiente |
 | R08 | Biblioteca, analizador y cuenta | agente | R06 | Estados de carga, vacío y error con el nuevo estilo | sonnet | pendiente |
@@ -91,6 +91,13 @@ Sugerencias de la revisión de R05, pendientes (para R07):
 - A 1280 x 800, el aviso emergente tapa el botón «Ir al curso» de la lección.
 - «Reproductor simulado» usa `text-xs`; el mínimo es `text-sm`.
 - La lección muestra dos botones principales; debe quedar uno.
+
+Sugerencias de la revisión de R05b, pendientes (para R09):
+
+- La lista de planes incluye «Actualizaciones de contenido» y «Cancelación desde
+  tu cuenta»; revisar que no prometan algo que todavía no existe.
+- Revisar el titular «Aprende a ganar licitaciones de obra, paso a paso», para
+  que no suene a promesa de ganar.
 
 ## Fase F: herramientas para cada licitación
 

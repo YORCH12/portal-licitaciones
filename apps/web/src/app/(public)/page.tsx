@@ -8,6 +8,7 @@ import { FaqSection } from "@/features/landing/components/FaqSection";
 import { Hero } from "@/features/landing/components/Hero";
 import { InstructorSection } from "@/features/landing/components/InstructorSection";
 import { PlansSection } from "@/features/landing/components/PlansSection";
+import { ValueSection } from "@/features/landing/components/ValueSection";
 import { listPlans } from "@/features/subscriptions/mock";
 
 const title = `${brand.name}: licitaciones de obra con método y con IA`;
@@ -33,6 +34,7 @@ export default async function HomePage() {
       <BentoSection />
       <CurriculumSection courses={courses} />
       <InstructorSection />
+      <ValueSection />
       <PlansSection plans={plans} />
       <FaqSection />
     </>

@@ -20,7 +20,7 @@ Presentar el propósito y la oferta de APCOM a personas visitantes.
 ## Alcance
 
 - `/` muestra presentación con lector de bases de ejemplo, beneficios, temario,
-  instructor, planes y preguntas frecuentes (`features/landing/components`).
+  instructor, «Por qué vale la pena», planes y preguntas frecuentes (`features/landing/components`).
 - `/legal/terminos` y `/legal/privacidad` solo tienen el título, como la maqueta:
   falta el texto legal.
 - "Suscribirme" e "Ingresar" (`components/app/AccessButton`) solo muestran un
@@ -58,3 +58,7 @@ Presentar el propósito y la oferta de APCOM a personas visitantes.
   `docs/instructor.md` (`brand.instructor`) y su foto, recortada y sin metadatos,
   en `public/images/instructor-jorge-mendoza.jpg`. Se quitaron de las preguntas
   frecuentes la factura y el borrado de documentos, que no existen (R03c).
+- 2026-12-21: sección «Por qué vale la pena» (R05b) con el texto de
+  `docs/propuesta-valor.md`: lo incluido aparte de lo que llegará («Próximamente»,
+  sin fecha y fuera del precio). Planes aclara que no lo incluye y las cifras del
+  temario se marcan como de ejemplo.

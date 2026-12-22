@@ -17,7 +17,7 @@ export function PlansSection({ plans }: { plans: Plan[] }) {
       <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 py-20 md:grid-cols-[5fr_7fr] md:px-6">
         <div className="grid gap-6">
           <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-            Una sola membresía con todo incluido
+            Lo que incluye tu membresía hoy
           </h2>
           <ul className="grid gap-3">
             {included.map((item) => (
@@ -30,6 +30,9 @@ export function PlansSection({ plans }: { plans: Plan[] }) {
               </li>
             ))}
           </ul>
+          <p className="text-muted-foreground text-sm">
+            Lo anunciado como «Próximamente» no está incluido en este precio.
+          </p>
         </div>
         <PlanSelector plans={plans} />
       </div>
