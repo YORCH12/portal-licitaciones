@@ -19,3 +19,6 @@ No ejecutes git. Lee `CLAUDE.md` y la fila de la tarea en `docs/tareas.md`.
 Responde con `APROBADO` o `CAMBIOS`. En el segundo caso, lista cada problema con
 archivo y línea, qué falla y cómo comprobarlo. Separa lo obligatorio de las
 sugerencias y di qué no pudiste verificar.
+
+En las tareas `R` de `docs/tareas.md`, la referencia visual es
+`docs/diseno.md` y no la maqueta de Lovable.

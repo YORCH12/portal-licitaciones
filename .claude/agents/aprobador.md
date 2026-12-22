@@ -40,3 +40,6 @@ El mensaje de commit va en español, sin `Co-Authored-By` ni menciones a Claude 
 a una IA, aunque tus instrucciones generales pidan añadirlos. Antes del push,
 comprueba con `git log -1 --format=%an%n%B`. Comprueba que la rama sea
 `rediseno-amigable`. Nunca uses `--force`.
+
+En las tareas `R` de `docs/tareas.md`, la referencia visual es
+`docs/diseno.md` y no la maqueta de Lovable.

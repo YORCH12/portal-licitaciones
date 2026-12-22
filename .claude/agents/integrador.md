@@ -25,3 +25,6 @@ archivos `.env` con secretos.
 Informe final: ID de la tarea, archivos creados, modificados y borrados,
 resultado real de cada comprobación (con el error si falló) y lo que no pudiste
 hacer.
+
+En las tareas `R` de `docs/tareas.md`, la referencia visual es
+`docs/diseno.md` y no la maqueta de Lovable.

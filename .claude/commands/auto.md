@@ -12,3 +12,5 @@ Repite mientras haya una tarea de `agente` disponible en `docs/tareas.md`:
 Máximo dos rondas de correcciones por tarea. Detente y explica por qué si se
 agotan, si el aprobador responde `DECISIÓN`, o si falla un commit o un push.
 No empieces otra tarea con cambios sin guardar.
+
+Si la tarea tiene columna `Modelo`, usa ese modelo en cada agente.
