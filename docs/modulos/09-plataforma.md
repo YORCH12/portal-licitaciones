@@ -59,3 +59,8 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
   compartidos `dialog`, `alert-dialog`, `sheet`, `textarea`, `toggle` y
   `toggle-group`. Los interactivos usan Base UI; `textarea` es el elemento
   nativo.
+- 2026-12-21: `Progress` y la variante `destructive` de `Button` se igualaron a
+  la maqueta. Todos los componentes importan `cn` de `@/lib/utils` (`clsx` +
+  `tailwind-merge`), el alias de `components.json` y la utilidad de la maqueta;
+  se quitó la dependencia `cn`. Si `shadcn add` genera `import ... from "cn"`,
+  hay que cambiarlo a `@/lib/utils`.
