@@ -54,6 +54,8 @@ deben usar el integrador, el revisor y el aprobador en esa tarea.
 | R01b | Ajuste pedido por el cliente: estilo profesional (educación para ingenieros con experiencia), menos texto, animaciones sobrias, oscuro en negro, meta semanal, lecciones abiertas y varias paletas comparables en `/diseno` | agente | R01 | Guía actualizada; `/diseno` permite cambiar de paleta en claro y oscuro; todas cumplen AA | opus | hecha |
 | R02 | Revisar `/diseno` y aprobar o pedir cambios | tú | R01b | Tu visto bueno anotado en `docs/diseno.md` | | hecha |
 | R03 | Aplicar la paleta B y el estilo aprobado a tokens y componentes `ui`, y retirar `/diseno` | agente | R02 | Sin colores fijos en componentes; `/diseno` y sus piezas no existen ni se referencian; la prueba de contraste cubre los tokens reales en claro y oscuro; pasan las cuatro comprobaciones | opus | hecha |
+| R03b | Cambiar el nombre del producto a APCOM en todo el portal (marca, títulos, metadatos, logo de texto) | agente | R03 | No queda «Cuantía» ni el nombre genérico anterior en la interfaz; pasan las cuatro comprobaciones | sonnet | pendiente |
+| R03c | Sección del instructor en la landing con `docs/instructor.md` y su foto; quitar promesas de funciones que no existen | agente | R03b | Solo aparece lo autorizado en `docs/instructor.md`; foto optimizada y sin metadatos; la landing no promete factura ni borrado de documentos; pasan las cuatro comprobaciones | sonnet | pendiente |
 | R04 | Rediseñar la navegación del suscriptor (escritorio y móvil) | agente | R03 | Usable a 375, 768 y 1280 px y con teclado | sonnet | pendiente |
 | R05 | Prototipo del inicio y del curso como ruta profesional (temario compacto con lecciones siempre abiertas), con progreso, meta semanal y logros discretos simulados | agente | R04 | `/app` y el curso muestran la ruta y la meta semanal; se ve qué hacer a continuación; datos marcados como de ejemplo | opus | pendiente |
 | R06 | Probar el prototipo y aprobarlo | tú | R05 | Tu visto bueno antes de extenderlo | | pendiente |
@@ -66,3 +68,12 @@ deben usar el integrador, el revisor y el aprobador en esa tarea.
 | R13 | Revisión final de accesibilidad, móvil y modo oscuro en todas las rutas | agente | R07, R08, R09, R11, R12 | Informe en `docs/revision-diseno.md` y fallos corregidos | opus | pendiente |
 | R14 | Subida real de video a Bunny Stream | agente | R11, T15 | Requiere tu decisión: cuenta de pago, credenciales y endpoints | opus | bloqueada |
 | R15 | Meta semanal y logros con datos reales | agente | R06, T15 | Requiere definir las reglas y las tablas | opus | bloqueada |
+
+## Notas de la Fase R
+
+Sugerencias de la revisión de R03, por aplicar:
+
+- R04: la opción activa del menú usa fondo gris `muted` con marca `link`, en vez
+  de `bg-primary-soft`, como pide `docs/diseno.md`.
+- R04 y siguientes: ningún texto baja de 14 px (`text-sm`); corregir los que
+  queden en cada pantalla que se rediseñe.
