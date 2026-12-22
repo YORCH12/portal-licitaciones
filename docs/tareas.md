@@ -57,7 +57,8 @@ deben usar el integrador, el revisor y el aprobador en esa tarea.
 | R03b | Cambiar el nombre del producto a APCOM en todo el portal (marca, títulos, metadatos, logo de texto) | agente | R03 | No queda «Cuantía» ni el nombre genérico anterior en la interfaz; pasan las cuatro comprobaciones | sonnet | hecha |
 | R03c | Sección del instructor en la landing con `docs/instructor.md` y su foto; quitar promesas de funciones que no existen | agente | R03b | Solo aparece lo autorizado en `docs/instructor.md`; foto optimizada y sin metadatos; la landing no promete factura ni borrado de documentos; pasan las cuatro comprobaciones | sonnet | hecha |
 | R04 | Rediseñar la navegación del suscriptor (escritorio y móvil) | agente | R03 | Usable a 375, 768 y 1280 px y con teclado | sonnet | hecha |
-| R05 | Prototipo del inicio y del curso como ruta profesional (temario compacto con lecciones siempre abiertas), con progreso, meta semanal y logros discretos simulados | agente | R04 | `/app` y el curso muestran la ruta y la meta semanal; se ve qué hacer a continuación; datos marcados como de ejemplo | opus | pendiente |
+| R05 | Prototipo del inicio y del curso como ruta profesional (temario compacto con lecciones siempre abiertas), con progreso, meta semanal y logros discretos simulados | agente | R04 | `/app` y el curso muestran la ruta y la meta semanal; se ve qué hacer a continuación; datos marcados como de ejemplo | opus | hecha |
+| R05b | Sección «Por qué vale la pena» en la landing con `docs/propuesta-valor.md`, separando lo incluido de lo que llegará | agente | R05 | Texto breve y claro; todo lo que no existe va como «Próximamente» y fuera del precio; no promete ganar licitaciones; pasan las cuatro comprobaciones | sonnet | pendiente |
 | R06 | Probar el prototipo y aprobarlo | tú | R05 | Tu visto bueno antes de extenderlo | | pendiente |
 | R07 | Lección y aula: video, recursos, marcar como vista y cierre breve al completar | agente | R06 | Respeta `prefers-reduced-motion`; pasan las cuatro comprobaciones | sonnet | pendiente |
 | R08 | Biblioteca, analizador y cuenta | agente | R06 | Estados de carga, vacío y error con el nuevo estilo | sonnet | pendiente |
@@ -84,3 +85,37 @@ Sugerencias de la revisión de R04, pendientes (para R10 o R12):
   (`SideNav`, compartido con administración).
 - `AdminMobileMenu` aún marca la opción activa con `bg-primary-soft`, en vez de
   `muted` con marca `link`.
+
+Sugerencias de la revisión de R05, pendientes (para R07):
+
+- A 1280 x 800, el aviso emergente tapa el botón «Ir al curso» de la lección.
+- «Reproductor simulado» usa `text-xs`; el mínimo es `text-sm`.
+- La lección muestra dos botones principales; debe quedar uno.
+
+## Fase F: herramientas para cada licitación
+
+Salen de `docs/propuesta-valor.md`. Lo que no esté en `hecha` se anuncia como
+«Próximamente». Ninguna empieza sin que el usuario lo pida.
+
+| ID | Tarea | Responsable | Depende de | Listo cuando | Modelo | Estado |
+| --- | --- | --- | --- | --- | --- | --- |
+| F01 | Decidir proveedor de IA, gasto máximo por análisis y cuánto tiempo se guardan los documentos | tú | — | Decisión anotada en `docs/adr/` | — | pendiente |
+| F02 | Redactar borradores del aviso de privacidad y términos según esa decisión; los revisa un abogado | agente | F01 | Borradores completos, sin promesas que el sistema no cumpla | opus | pendiente |
+| F03 | Analizador real: subir PDF, extraer texto y devolver hallazgos con la cláusula citada | agente | F01, T15 | Probado con bases reales de ejemplo; cada usuario solo ve sus documentos | opus | pendiente |
+| F04 | Checklist: modelo de datos y extracción de requisitos desde las bases | agente | F03 | Migración con RLS y pgTAP; cada requisito cita su origen | opus | pendiente |
+| F05 | Checklist: pantalla con responsable, fecha y avance | agente | F04 | Crear, asignar y marcar requisitos en móvil y escritorio | sonnet | pendiente |
+| F06 | Calendario del concurso: visita, aclaraciones, entrega y fallo, con descarga a tu calendario | agente | F04 | Fechas editables y archivo .ics válido | sonnet | pendiente |
+| F07 | Avisos por correo y WhatsApp | agente | F06 + proveedor y costo | Con consentimiento y baja en cada aviso | opus | bloqueada |
+| F08 | Datos de la empresa y llenado de cartas y formatos | agente | T15, F02 | Genera al menos dos formatos revisados por el ingeniero | sonnet | pendiente |
+| F09 | Revisor antes de entregar: faltantes, vencidos e inconsistencias | agente | F04, F08 | Probado con una propuesta con errores conocidos; aclara que no garantiza la aceptación | opus | pendiente |
+| F10 | Entregar fórmulas, casos de prueba y rangos de precios unitarios | ingeniero | — | Hoja con al menos tres casos resueltos | — | pendiente |
+| F11 | Asistente de precios unitarios: salario real, indirectos y financiamiento | agente | F10, T15 | Los cálculos coinciden con los casos del ingeniero | opus | pendiente |
+| F12 | Investigar qué permiten consultar Compras MX y otras fuentes oficiales | agente | — | Informe con fuentes, condiciones de uso y límites; sin extraer datos | opus | pendiente |
+| F13 | Radar de convocatorias por estado, especialidad y monto | agente | F12, F07 | Solo usa fuentes permitidas | opus | bloqueada |
+| F14 | Análisis de fallos: ganador, monto y motivos de desechamiento | agente | F12 | Cada dato enlaza a su fallo publicado | opus | bloqueada |
+| F15 | Simulador de licitación evaluado con IA | agente | F03 + casos del ingeniero | Un caso completo con rúbrica aprobada | opus | bloqueada |
+| F16 | Meta semanal y retos con avance real guardado | agente | T15 | El avance persiste entre sesiones | sonnet | pendiente |
+| F17 | Constancias verificables | agente | F16 | Cada constancia se comprueba con un código, sin exponer datos personales | sonnet | pendiente |
+| F18 | Tutor con IA que cita el minuto de la clase | agente | R14 + transcripciones | Cada respuesta enlaza al minuto; si no sabe, lo dice | opus | bloqueada |
+| F19 | Sesiones en vivo y revisión por experto, con cobro aparte | tú | precio y pagos | Definidos formato, precio y quién atiende | — | bloqueada |
+| F20 | Plan para empresas con varios usuarios y expediente compartido | agente | pagos + decisión de precio | Ninguna empresa ve datos de otra, comprobado con pgTAP | opus | bloqueada |
