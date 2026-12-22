@@ -134,3 +134,9 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
   `features/platform/components/WeeklyGoal`. `LessonRoute`, `WeeklyGoal`,
   `TapeProgress`, `Notice` y `AchievementBadge` aún no aparecen en ninguna
   pantalla: las usarán R05 y siguientes.
+- 2026-12-21: se rediseñó la navegación del suscriptor (R04). La opción elegida
+  usa fondo `muted` con marca `link`, el texto no baja de 14 px y hay un enlace
+  "Saltar al contenido". En menos de 1024 px hay cuatro pestañas inferiores y la
+  cuenta es un icono del encabezado. El menú lateral contraído muestra el nombre
+  al enfocar o pasar el cursor. `SideNav` se comparte con administración, así que
+  esos cambios del menú lateral también se ven ahí.

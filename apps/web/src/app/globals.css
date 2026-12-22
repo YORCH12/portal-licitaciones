@@ -203,6 +203,13 @@
   }
 }
 
+/* Que la barra de pestañas no tape lo que recibe el foco. */
+@media (width < 64rem) {
+  html:has([data-tab-bar]) {
+    scroll-padding-bottom: 5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

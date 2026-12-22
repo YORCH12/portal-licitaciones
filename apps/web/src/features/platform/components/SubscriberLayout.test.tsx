@@ -47,4 +47,23 @@ describe("SubscriberLayout", () => {
     expect(within(nav).getByRole("link", { name: "Mis cursos" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Expandir menú" })).toBeTruthy();
   });
+
+  it("marca la ruta actual y da acceso a la cuenta y al contenido", () => {
+    render(<SubscriberLayout>Contenido</SubscriberLayout>);
+
+    for (const name of ["Panel del suscriptor", "Pestañas"]) {
+      const nav = screen.getByRole("navigation", { name });
+      const home = within(nav).getByRole("link", { name: "Inicio" });
+      expect(home.getAttribute("aria-current")).toBe("page");
+    }
+    const header = screen.getByRole("banner");
+    expect(
+      within(header)
+        .getByRole("link", { name: "Mi cuenta" })
+        .getAttribute("href"),
+    ).toBe("/app/cuenta");
+    const skip = screen.getByRole("link", { name: "Saltar al contenido" });
+    expect(skip.getAttribute("href")).toBe("#contenido");
+    expect(screen.getByRole("main").id).toBe("contenido");
+  });
 });
