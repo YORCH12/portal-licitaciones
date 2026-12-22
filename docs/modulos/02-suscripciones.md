@@ -43,3 +43,5 @@ contenido habilita.
 ## Registro de avances
 
 - 2026-10-03: se creó la estructura vacía del módulo.
+- 2026-12-21: los planes activos vuelven a ser legibles sin sesión
+  (`plans_select_anon`).
