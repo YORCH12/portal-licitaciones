@@ -22,7 +22,7 @@ arriba abajo, cuyas dependencias estén `por confirmar` o `hecha`.
 | T13 | Migrar layout y pantallas de administración con datos simulados | agente | T08 | Las seis rutas compilan; web pasa las cuatro comprobaciones | hecha |
 | T14 | Actualizar `CLAUDE.md` y ADR 0002 con las decisiones ya tomadas | tú | | Sin contradicciones con el historial | pendiente |
 | T15 | Pantallas de acceso y protección de rutas | agente | T03, T14 | Requiere tu decisión explícita | bloqueada |
-| T16 | Inventariar el repo y proponer la limpieza y la estructura, sin mover ni borrar | agente | T01 | `docs/limpieza.md` lista cada archivo a borrar o mover, con motivo y evidencia de que nada lo usa | pendiente |
+| T16 | Inventariar el repo y proponer la limpieza y la estructura, sin mover ni borrar | agente | T01 | `docs/limpieza.md` lista cada archivo a borrar o mover, con motivo y evidencia de que nada lo usa | hecha |
 | T17 | Aplicar la limpieza aprobada, ordenar la estructura y actualizar el README | agente | T16 | Solo se tocó lo aprobado; no quedan enlaces ni rutas rotas; el README describe lo que hay; pasan las comprobaciones de web, API y base de datos | bloqueada |
 
 ## Notas de T16 y T17
