@@ -92,3 +92,9 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
   protegidas.** No se migraron `mock-session`, `RoleGate` ni `DevRoleSwitcher`;
   el acceso real es T15. El layout no muestra ningún nombre de persona, así que
   todavía no hay usuario ficticio.
+- 2026-12-21: `/app` muestra el inicio del suscriptor
+  (`features/platform/components/DashboardView`) con datos simulados, un usuario
+  ficticio y el saludo correspondiente. Las rutas migradas leen los datos en
+  Server Components y tienen `loading.tsx`, `error.tsx` y, las dinámicas,
+  `not-found.tsx`. No se migraron el estado de suscripción vencida del inicio ni
+  `RoleGate`: dependen de la sesión (T15). **Las rutas siguen sin protección.**

@@ -44,3 +44,6 @@ Definir la gestión y entrega de materiales complementarios del portal.
 ## Registro de avances
 
 - 2026-10-03: se creó la estructura vacía del módulo.
+- 2026-12-21: las pantallas de inicio, curso y lección listan recursos de
+  ejemplo (`features/resources/mock.ts`); la descarga es simulada y no usa
+  Storage.

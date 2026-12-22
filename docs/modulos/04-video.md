@@ -42,3 +42,7 @@ Definir cómo se organiza y se presenta el contenido audiovisual del portal.
 ## Registro de avances
 
 - 2026-10-03: se creó la estructura vacía del módulo.
+- 2026-12-21: se migró la pantalla de lección
+  `/app/cursos/[courseSlug]/[lessonId]` (`features/video`) con reproductor
+  simulado. El avance es de ejemplo y marcar una lección como vista no se
+  guarda. El proveedor de video sigue pendiente.

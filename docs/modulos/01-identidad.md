@@ -52,3 +52,5 @@ portal.
 - 2026-10-03: se creó la estructura vacía del módulo.
 - 2026-10-06: se añadió el Custom Access Token Hook y se centralizó la
   autorización de admin en `private.is_admin()`.
+- 2026-12-21: el inicio del suscriptor saluda a un usuario ficticio de
+  demostración (`features/identity/mock.ts`). No hay sesión ni autorización.
