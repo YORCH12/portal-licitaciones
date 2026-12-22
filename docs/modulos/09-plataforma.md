@@ -55,3 +55,7 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
   `apps/web/.env.local` (solo `NEXT_PUBLIC_*`) y la API usa `.env` en la raíz;
   `.env.example` agrupa ambas por separado, sus valores de base de datos apuntan
   al entorno local y los comandos del README no sobrescriben archivos existentes.
+- 2026-12-21: se agregaron a `apps/web/src/components/ui` los componentes
+  compartidos `dialog`, `alert-dialog`, `sheet`, `textarea`, `toggle` y
+  `toggle-group`. Los interactivos usan Base UI; `textarea` es el elemento
+  nativo.
