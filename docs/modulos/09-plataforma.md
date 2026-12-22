@@ -72,3 +72,14 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
   `none`; `Role` añade `visitor`, que no existe en `app_role`. No deben usarse
   para autorizar. Los datos de `brand` (nombre, contacto, instructor, mascota)
   son provisionales.
+- 2026-12-21: se migraron de la maqueta a `apps/web/src/components/app` los
+  componentes `AppLink` (sobre `next/link`), `AppImage` (sobre `next/image`),
+  `EmptyState`, `ErrorState`, `Skeletons`, `PageHeader`, `PlaceholderScreen`,
+  `Logo`, `Mascot`, `ThemeToggle`, `ResourceList` (descarga simulada),
+  `ResourceKindIcon` y las etiquetas `JobStatusLabel`, `PublishLabel` y
+  `SeverityLabel`, y las imágenes de la mascota a `public/images/mascot`. Son
+  cliente `AppLink`, `ThemeToggle` y `ResourceList`. No se migraron `RoleGate`
+  ni `DevRoleSwitcher` porque dependen de la sesión simulada; el control de
+  acceso queda para T15. `public/images/instructor.jpg` aún falta: la necesita
+  la landing (T12). Para un enlace con aspecto de botón se usa
+  `<AppLink className={buttonVariants()}>`, sin `asChild`.
