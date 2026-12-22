@@ -7,11 +7,11 @@ arriba abajo, cuyas dependencias estén `por confirmar` o `hecha`.
 
 | ID  | Tarea | Responsable | Depende de | Listo cuando | Estado |
 | --- | ----- | ----------- | ---------- | ------------ | ------ |
-| T01 | Guardar en git los cambios del 21 dic | tú | | Commit hecho | pendiente |
+| T01 | Guardar en git los cambios del 21 dic | tú | | Commit hecho | hecha |
 | T02 | Subir las tres migraciones al Supabase de desarrollo | tú | T01 | `supabase migration list` muestra las cuatro aplicadas | pendiente |
 | T03 | Activar el Custom Access Token Hook en el panel | tú | T02 | El JWT incluye `user_role` | pendiente |
-| T04 | Que la web lea sus variables: documentar `apps/web/.env.local` en README y `.env.example` | agente | | Las instrucciones separan variables de web y API; web pasa lint y build | por confirmar |
-| T05 | Crear `dialog`, `alert-dialog`, `sheet`, `textarea`, `toggle` y `toggle-group` con Base UI | agente | | Existen en `components/ui`; web pasa typecheck, lint y build | por confirmar |
+| T04 | Que la web lea sus variables: documentar `apps/web/.env.local` en README y `.env.example` | agente | | Las instrucciones separan variables de web y API; web pasa lint y build | hecha |
+| T05 | Crear `dialog`, `alert-dialog`, `sheet`, `textarea`, `toggle` y `toggle-group` con Base UI | agente | | Existen en `components/ui`; web pasa typecheck, lint y build | hecha |
 | T06 | Igualar `Progress` y botón `destructive` a la maqueta y usar una sola utilidad de clases | agente | | Ningún componente importa `cn` de otra fuente que la elegida; web pasa typecheck, lint, test y build | pendiente |
 | T07 | Migrar `config`, `types` y `lib/format` | agente | | Web pasa typecheck y lint | pendiente |
 | T08 | Migrar `components/app` (AppLink, AppImage y estados) | agente | T05, T07 | Sin imports de TanStack; web pasa typecheck, lint y build | pendiente |

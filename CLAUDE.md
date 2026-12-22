@@ -65,7 +65,7 @@ integraciones externas.
 
 ## Reglas de trabajo con Claude
 
-- No ejecutes ningún comando de git. Los ejecuta el usuario.
+- Haz commit y push solo cuando el usuario lo pida.
 - Si sugieres un mensaje de commit, no incluyas "Co-Authored-By" ni menciones a
   Claude.
 - Las tareas están en `docs/tareas.md`. Con `/tarea` las implementa el agente

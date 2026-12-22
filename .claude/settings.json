@@ -4,6 +4,14 @@
     "pr": ""
   },
   "permissions": {
-    "deny": ["Bash(git *)"]
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git push *)"
+    ]
   }
 }
