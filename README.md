@@ -59,7 +59,8 @@ dos variables de Supabase, la web responde con error en todas las páginas.
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | `API_URL` de `supabase status -o env` |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `ANON_KEY` de `supabase status -o env` |
-| `NEXT_PUBLIC_API_URL` | `http://localhost:8000` (el código web aún no la usa) |
+| `NEXT_PUBLIC_API_URL` | `http://localhost:8000` (aún no hay llamadas a la API) |
+| `NEXT_PUBLIC_APP_URL` | `http://localhost:3000` (aún no se usa en ninguna pantalla) |
 
 Estos valores quedan visibles en el navegador. Nunca pongas aquí la clave
 service role ni la cadena de la base de datos. Reinicia `pnpm --filter web dev`

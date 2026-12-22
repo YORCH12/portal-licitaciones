@@ -55,3 +55,40 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
   `apps/web/.env.local` (solo `NEXT_PUBLIC_*`) y la API usa `.env` en la raíz;
   `.env.example` agrupa ambas por separado, sus valores de base de datos apuntan
   al entorno local y los comandos del README no sobrescriben archivos existentes.
+- 2026-12-21: se agregaron a `apps/web/src/components/ui` los componentes
+  compartidos `dialog`, `alert-dialog`, `sheet`, `textarea`, `toggle` y
+  `toggle-group`. Los interactivos usan Base UI; `textarea` es el elemento
+  nativo.
+- 2026-12-21: `Progress` y la variante `destructive` de `Button` se igualaron a
+  la maqueta. Todos los componentes importan `cn` de `@/lib/utils` (`clsx` +
+  `tailwind-merge`), el alias de `components.json` y la utilidad de la maqueta;
+  se quitó la dependencia `cn`. Si `shadcn add` genera `import ... from "cn"`,
+  hay que cambiarlo a `@/lib/utils`.
+- 2026-12-21: se migraron de la maqueta `src/config/brand.ts`,
+  `src/config/env.ts`, `src/types/domain.ts` y `src/lib/format.ts`. `env` lee
+  `NEXT_PUBLIC_APP_URL` y `NEXT_PUBLIC_API_URL`. Los tipos de dominio son un
+  borrador para las pantallas con datos simulados y no coinciden del todo con la
+  base: `SubscriptionStatus` no incluye `pending`, `paused` ni `expired` y añade
+  `none`; `Role` añade `visitor`, que no existe en `app_role`. No deben usarse
+  para autorizar. Los datos de `brand` (nombre, contacto, instructor, mascota)
+  son provisionales.
+- 2026-12-21: se migraron de la maqueta a `apps/web/src/components/app` los
+  componentes `AppLink` (sobre `next/link`), `AppImage` (sobre `next/image`),
+  `EmptyState`, `ErrorState`, `Skeletons`, `PageHeader`, `PlaceholderScreen`,
+  `Logo`, `Mascot`, `ThemeToggle`, `ResourceList` (descarga simulada),
+  `ResourceKindIcon` y las etiquetas `JobStatusLabel`, `PublishLabel` y
+  `SeverityLabel`, y las imágenes de la mascota a `public/images/mascot`. Son
+  cliente `AppLink`, `ThemeToggle` y `ResourceList`. No se migraron `RoleGate`
+  ni `DevRoleSwitcher` porque dependen de la sesión simulada; el control de
+  acceso queda para T15. `public/images/instructor.jpg` aún falta: la necesita
+  la landing (T12). Para un enlace con aspecto de botón se usa
+  `<AppLink className={buttonVariants()}>`, sin `asChild`.
+- 2026-12-21: se migró de la maqueta el layout del suscriptor a
+  `apps/web/src/features/platform/components` (`SubscriberLayout`, `SideNav`,
+  `nav-items`) y la ruta `/dashboard` pasó a `/app`, sin redirección desde la
+  anterior. `/app` muestra un título provisional hasta T10; los enlaces a cursos,
+  biblioteca, analizador y cuenta responden 404 hasta T10 y T11. **No hay sesión
+  ni control de roles: las rutas del suscriptor son públicas y no están
+  protegidas.** No se migraron `mock-session`, `RoleGate` ni `DevRoleSwitcher`;
+  el acceso real es T15. El layout no muestra ningún nombre de persona, así que
+  todavía no hay usuario ficticio.
