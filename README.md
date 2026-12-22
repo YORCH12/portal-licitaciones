@@ -44,17 +44,21 @@ dos grupos. Next.js solo carga los archivos `.env*` de `apps/web`, así que el
 
 #### Web: `apps/web/.env.local`
 
-Créalo desde la raíz. El comando copia solo las variables `NEXT_PUBLIC_*` y
-sobrescribe el archivo si ya existe:
+Créalo desde la raíz. El comando copia solo las variables `NEXT_PUBLIC_*` y no
+hace nada si el archivo ya existe:
 
 ```sh
-grep '^NEXT_PUBLIC_' .env.example > apps/web/.env.local
+[ -e apps/web/.env.local ] || grep '^NEXT_PUBLIC_' .env.example > apps/web/.env.local
 ```
+
+Después sustituye los marcadores por los valores locales. `supabase status -o env`
+los muestra con los nombres `API_URL`, `ANON_KEY` y `SERVICE_ROLE_KEY`. Sin las
+dos variables de Supabase, la web responde con error en todas las páginas.
 
 | Variable | Valor local |
 | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | URL de la API que muestra `supabase status` |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | clave anon que muestra `supabase status` |
+| `NEXT_PUBLIC_SUPABASE_URL` | `API_URL` de `supabase status -o env` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `ANON_KEY` de `supabase status -o env` |
 | `NEXT_PUBLIC_API_URL` | `http://localhost:8000` (el código web aún no la usa) |
 
 Estos valores quedan visibles en el navegador. Nunca pongas aquí la clave
@@ -63,18 +67,21 @@ después de cambiar el archivo; en producción, vuelve a ejecutar el build.
 
 #### API: `.env` en la raíz
 
+Créalo desde la raíz. El comando no hace nada si el archivo ya existe:
+
 ```sh
-cp .env.example .env
+[ -e .env ] || cp .env.example .env
 ```
 
-La API ignora las líneas `NEXT_PUBLIC_*` de este archivo; puedes borrarlas.
+Los valores de `.env.example` para la base de datos, JWKS y CORS ya apuntan al
+entorno local. La API ignora las líneas `NEXT_PUBLIC_*` de este archivo; puedes borrarlas.
 
 | Variable | Valor local |
 | --- | --- |
 | `DATABASE_URL` | `postgresql+asyncpg://postgres:postgres@127.0.0.1:54322/postgres` |
 | `SUPABASE_JWKS_URL` | `http://127.0.0.1:54321/auth/v1/.well-known/jwks.json` |
 | `CORS_ORIGINS` | `http://localhost:3000` |
-| `SUPABASE_SERVICE_ROLE_KEY` | clave service role de `supabase status` (la API aún no la lee) |
+| `SUPABASE_SERVICE_ROLE_KEY` | `SERVICE_ROLE_KEY` de `supabase status -o env` (la API aún no la lee) |
 
 La clave service role es solo de servidor: no la uses ni la compartas en el
 navegador. La cadena del pooler transaccional se usa en entornos remotos.
