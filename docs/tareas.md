@@ -19,7 +19,7 @@ arriba abajo, cuyas dependencias estén `por confirmar` o `hecha`.
 | T10 | Migrar Dashboard, Cursos, Curso y Lección con datos simulados | agente | T09 | Las cuatro rutas compilan; web pasa las cuatro comprobaciones | hecha |
 | T11 | Migrar Biblioteca, Cuenta y las dos pantallas del Analizador con datos simulados | agente | T09 | Las cuatro rutas compilan; web pasa las cuatro comprobaciones | hecha |
 | T12 | Migrar landing y páginas legales | agente | T08 | `/`, `/legal/terminos` y `/legal/privacidad` compilan | hecha |
-| T13 | Migrar layout y pantallas de administración con datos simulados | agente | T08 | Las seis rutas compilan; web pasa las cuatro comprobaciones | pendiente |
+| T13 | Migrar layout y pantallas de administración con datos simulados | agente | T08 | Las seis rutas compilan; web pasa las cuatro comprobaciones | hecha |
 | T14 | Actualizar `CLAUDE.md` y ADR 0002 con las decisiones ya tomadas | tú | | Sin contradicciones con el historial | pendiente |
 | T15 | Pantallas de acceso y protección de rutas | agente | T03, T14 | Requiere tu decisión explícita | bloqueada |
 | T16 | Inventariar el repo y proponer la limpieza y la estructura, sin mover ni borrar | agente | T01 | `docs/limpieza.md` lista cada archivo a borrar o mover, con motivo y evidencia de que nada lo usa | pendiente |

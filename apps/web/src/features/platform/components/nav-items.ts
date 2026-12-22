@@ -2,9 +2,12 @@ import type { Icon } from "@phosphor-icons/react";
 import {
   BookOpen,
   Books,
+  ChartBar,
+  FolderOpen,
   House,
   MagnifyingGlass,
   UserCircle,
+  Users,
 } from "@phosphor-icons/react/dist/ssr";
 
 export interface NavItem {
@@ -27,4 +30,11 @@ export const subscriberNav: NavItem[] = [
   { href: "/app/biblioteca", label: "Descargas", icon: Books },
   { href: "/app/analizador", label: "Analizador", icon: MagnifyingGlass },
   { href: "/app/cuenta", label: "Mi cuenta", icon: UserCircle },
+];
+
+export const adminNav: NavItem[] = [
+  { href: "/admin", label: "Resumen", icon: ChartBar, exact: true },
+  { href: "/admin/cursos", label: "Cursos", icon: BookOpen },
+  { href: "/admin/recursos", label: "Recursos", icon: FolderOpen },
+  { href: "/admin/usuarios", label: "Usuarios", icon: Users },
 ];

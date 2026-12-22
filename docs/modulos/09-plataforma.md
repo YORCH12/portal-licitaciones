@@ -109,3 +109,6 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
 - 2026-12-21: se corrigió la tipografía. Las variables de `next/font` pasan de
   `<body>` a `<html>`, donde `globals.css` aplica `font-sans`; antes no se
   resolvían y el texto salía con serifa en todo el portal.
+- 2026-12-21: `features/platform/components` suma `AdminLayout`,
+  `AdminMobileMenu` y `adminNav` para las rutas `(admin)`, que reutilizan
+  `SideNav`. **No hay sesión ni control de roles: `/admin` es público.**

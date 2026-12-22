@@ -51,3 +51,5 @@ miembros.
   simulados en `features/catalog/mock.ts`. No hay base de datos, sesión ni
   control de membresía. `lessonCount` de cada curso no coincide con las
   lecciones de ejemplo que existen.
+- 2026-12-21: `features/catalog/mock.ts` suma `listAllCourses`, `getCourseById`
+  y `listAllLessons` (incluyen borradores) para el panel de administración.

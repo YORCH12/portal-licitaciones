@@ -98,3 +98,18 @@ export async function listPublishedLessons(
     .filter((l) => l.published && l.courseId === courseId)
     .sort((a, b) => a.order - b.order);
 }
+
+// Lecturas de administración: incluyen borradores.
+export async function listAllCourses(): Promise<Course[]> {
+  return courses;
+}
+
+export async function getCourseById(id: string): Promise<Course | null> {
+  return courses.find((c) => c.id === id) ?? null;
+}
+
+export async function listAllLessons(courseId: string): Promise<Lesson[]> {
+  return lessons
+    .filter((l) => l.courseId === courseId)
+    .sort((a, b) => a.order - b.order);
+}
