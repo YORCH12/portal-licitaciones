@@ -2,7 +2,7 @@
 
 ## Estado
 
-Base técnica creada; funcionalidad pendiente.
+Interfaz migrada desde la maqueta, con datos simulados.
 
 ## Fase
 
@@ -19,8 +19,15 @@ Presentar el propósito y la oferta del portal a personas visitantes.
 
 ## Alcance
 
-- La ruta pública actual es un placeholder técnico.
-- Pendiente de contenido, navegación y criterios de conversión.
+- `/` muestra presentación con lector de bases de ejemplo, beneficios, temario,
+  instructor, planes y preguntas frecuentes (`features/landing/components`).
+- `/legal/terminos` y `/legal/privacidad` solo tienen el título, como la maqueta:
+  falta el texto legal.
+- "Suscribirme" e "Ingresar" (`components/app/AccessButton`) solo muestran un
+  aviso; no hay registro, sesión ni cobros. En T15 pasan a ser enlaces.
+- Provisional, por revisar antes de publicar: respuestas frecuentes (pendientes
+  de revisión legal), datos del instructor (`brand.instructor`), precios de
+  ejemplo y correo de contacto `contacto@cuantia.example`.
 - No incluye captura de leads ni analítica de terceros.
 
 ## Entidades y endpoints
@@ -35,9 +42,13 @@ Presentar el propósito y la oferta del portal a personas visitantes.
 ## Checklist
 
 - [ ] Acordar audiencia, mensajes y contenido.
-- [ ] Definir navegación y requisitos de accesibilidad.
-- [ ] Implementar y validar experiencia responsive.
+- [x] Definir navegación.
+- [ ] Acordar requisitos de accesibilidad.
+- [x] Implementar la experiencia responsive.
+- [ ] Validarla en dispositivos.
+- [ ] Redactar los textos legales.
 
 ## Registro de avances
 
 - 2026-10-03: se creó la página placeholder pública.
+- 2026-12-21: se migraron la landing y las páginas legales (T12).

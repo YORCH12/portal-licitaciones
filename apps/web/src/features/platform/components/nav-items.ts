@@ -14,6 +14,13 @@ export interface NavItem {
   exact?: boolean;
 }
 
+export const publicNav = [
+  { href: "/#temario", label: "Temario" },
+  { href: "/#analizador", label: "Analizador" },
+  { href: "/#planes", label: "Planes" },
+  { href: "/#preguntas", label: "Preguntas" },
+];
+
 export const subscriberNav: NavItem[] = [
   { href: "/app", label: "Inicio", icon: House, exact: true },
   { href: "/app/cursos", label: "Mis cursos", icon: BookOpen },

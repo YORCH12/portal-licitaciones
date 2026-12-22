@@ -52,3 +52,5 @@ contenido habilita.
   hay pasarela. El aviso de cobro vencido depende del estado de esos datos, no
   de una sesión. La fecha de renovación de ejemplo (14 de diciembre de 2026) ya
   pasó. Los precios son de ejemplo.
+- 2026-12-21: la landing muestra los planes Mensual y Anual desde
+  `features/subscriptions/mock.ts`; "Suscribirme" es un aviso simulado.

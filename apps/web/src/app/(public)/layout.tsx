@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
-export default function PublicLayout({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+import { PublicLayout } from "@/features/platform/components/PublicLayout";
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return <PublicLayout>{children}</PublicLayout>;
 }

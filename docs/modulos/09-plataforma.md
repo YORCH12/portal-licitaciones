@@ -103,3 +103,9 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
   `error.tsx`, y la de resultado, `not-found.tsx`. `/app/cuenta` se compone en
   `features/platform/components/AccountView` a partir de identidad y
   suscripciones. **Las rutas siguen sin protección.**
+- 2026-12-21: las rutas `(public)` usan `PublicLayout`
+  (`features/platform/components`) con navegación a secciones de la landing,
+  menú móvil, cambio de tema y pie con enlaces legales.
+- 2026-12-21: se corrigió la tipografía. Las variables de `next/font` pasan de
+  `<body>` a `<html>`, donde `globals.css` aplica `font-sans`; antes no se
+  resolvían y el texto salía con serifa en todo el portal.
