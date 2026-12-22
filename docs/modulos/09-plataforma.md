@@ -83,3 +83,12 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
   acceso queda para T15. `public/images/instructor.jpg` aún falta: la necesita
   la landing (T12). Para un enlace con aspecto de botón se usa
   `<AppLink className={buttonVariants()}>`, sin `asChild`.
+- 2026-12-21: se migró de la maqueta el layout del suscriptor a
+  `apps/web/src/features/platform/components` (`SubscriberLayout`, `SideNav`,
+  `nav-items`) y la ruta `/dashboard` pasó a `/app`, sin redirección desde la
+  anterior. `/app` muestra un título provisional hasta T10; los enlaces a cursos,
+  biblioteca, analizador y cuenta responden 404 hasta T10 y T11. **No hay sesión
+  ni control de roles: las rutas del suscriptor son públicas y no están
+  protegidas.** No se migraron `mock-session`, `RoleGate` ni `DevRoleSwitcher`;
+  el acceso real es T15. El layout no muestra ningún nombre de persona, así que
+  todavía no hay usuario ficticio.

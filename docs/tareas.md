@@ -15,7 +15,7 @@ arriba abajo, cuyas dependencias estén `por confirmar` o `hecha`.
 | T06 | Igualar `Progress` y botón `destructive` a la maqueta y usar una sola utilidad de clases | agente | | Ningún componente importa `cn` de otra fuente que la elegida; web pasa typecheck, lint, test y build | hecha |
 | T07 | Migrar `config`, `types` y `lib/format` | agente | | Web pasa typecheck y lint | hecha |
 | T08 | Migrar `components/app` (AppLink, AppImage y estados) | agente | T05, T07 | Sin imports de TanStack; web pasa typecheck, lint y build | hecha |
-| T09 | Migrar layout del suscriptor y cambiar `/dashboard` por `/app` | agente | T08 | `/app` compila y muestra la navegación | pendiente |
+| T09 | Migrar layout del suscriptor y cambiar `/dashboard` por `/app` | agente | T08 | `/app` compila y muestra la navegación | hecha |
 | T10 | Migrar Dashboard, Cursos, Curso y Lección con datos simulados | agente | T09 | Las cuatro rutas compilan; web pasa las cuatro comprobaciones | pendiente |
 | T11 | Migrar Biblioteca, Cuenta y las dos pantallas del Analizador con datos simulados | agente | T09 | Las cuatro rutas compilan; web pasa las cuatro comprobaciones | pendiente |
 | T12 | Migrar landing y páginas legales | agente | T08 | `/`, `/legal/terminos` y `/legal/privacidad` compilan | pendiente |
