@@ -1,5 +1,6 @@
 // @boundary: server
 import { brand } from "@/config/brand";
+import { cn } from "@/lib/utils";
 import { AppImage } from "./AppImage";
 
 export type MascotPose = "wave" | "read" | "cheer" | "think";
@@ -11,6 +12,8 @@ interface MascotProps {
   size?: keyof typeof sizes;
   // Vacío si el texto contiguo ya comunica lo mismo.
   alt?: string;
+  // Fondo de realce, para que el overol se distinga también en modo oscuro.
+  framed?: boolean;
   className?: string;
 }
 
@@ -18,6 +21,7 @@ export function Mascot({
   pose,
   size = "md",
   alt = "",
+  framed = false,
   className,
 }: MascotProps) {
   const px = sizes[size];
@@ -27,7 +31,10 @@ export function Mascot({
       alt={alt}
       width={px}
       height={px}
-      {...(className ? { className } : {})}
+      className={cn(
+        framed && "bg-sky box-content rounded-xl px-3 pt-2",
+        className,
+      )}
     />
   );
 }

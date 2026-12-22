@@ -5,16 +5,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const toggleVariants = cva(
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent text-sm font-medium whitespace-nowrap transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 data-pressed:bg-accent data-pressed:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent text-base font-medium whitespace-nowrap transition-colors hover:bg-muted hover:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 data-pressed:border-link data-pressed:bg-muted data-pressed:text-foreground data-pressed:ring-1 data-pressed:ring-link data-pressed:ring-inset [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: "bg-transparent",
-        outline: "border-input bg-transparent shadow-soft",
+        outline: "border-input bg-card",
       },
       size: {
         default: "min-h-11 min-w-11 px-2",
-        sm: "min-h-11 min-w-11 px-1.5 text-[0.8rem]",
+        sm: "min-h-11 min-w-11 px-1.5 text-sm",
         lg: "min-h-12 min-w-12 px-2.5",
       },
     },

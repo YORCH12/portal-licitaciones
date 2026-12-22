@@ -79,7 +79,7 @@ function Report({ job, result }: { job: AnalysisJob; result: AnalysisResult }) {
           </h1>
           <p className="max-w-[65ch]">{result.summary}</p>
         </div>
-        <Mascot pose="cheer" size="sm" className="hidden md:block" />
+        <Mascot pose="cheer" size="sm" framed className="hidden md:block" />
       </header>
 
       <section aria-labelledby="first" className="grid gap-3">

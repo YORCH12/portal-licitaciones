@@ -53,3 +53,5 @@ miembros.
   lecciones de ejemplo que existen.
 - 2026-12-21: `features/catalog/mock.ts` suma `listAllCourses`, `getCourseById`
   y `listAllLessons` (incluyen borradores) para el panel de administración.
+- 2026-12-21: `LessonRoute` dibuja el temario como ruta del curso, con todas las
+  lecciones abiertas. Aún no se usa en pantallas; lo hará R05.

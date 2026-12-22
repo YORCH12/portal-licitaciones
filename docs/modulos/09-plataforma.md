@@ -122,3 +122,15 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
   en bienvenida, vacío y curso terminado. `/diseno` permite comparar cuatro
   paletas y `paleta.test.ts` las comprueba en claro y oscuro. Falta elegir una
   (R02).
+- 2026-12-21: se aplicó la paleta B, "Ingeniería", y el estilo aprobado (R03).
+  `globals.css` define los colores en claro y en oscuro negro, y
+  `globals.test.ts` comprueba su contraste AA leyendo ese archivo. Los
+  componentes de `components/ui` usan solo tokens: botones casi planos, foco de
+  3 px, controles de 44 px y `Progress` dibujado como flexómetro. `Providers` usa
+  el `Toaster` de `components/ui/sonner`, que sigue el tema.
+- 2026-12-21: se retiraron `/diseno` y sus piezas. Lo reutilizable quedó en
+  `components/app` (`TapeProgress`, `Notice`, `AchievementBadge` y `Mascot` con
+  `framed`), `features/catalog/components/LessonRoute` y
+  `features/platform/components/WeeklyGoal`. `LessonRoute`, `WeeklyGoal`,
+  `TapeProgress`, `Notice` y `AchievementBadge` aún no aparecen en ninguna
+  pantalla: las usarán R05 y siguientes.

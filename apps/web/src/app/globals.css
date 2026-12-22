@@ -16,7 +16,13 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-edge: var(--primary-edge);
   --color-primary-soft: var(--primary-soft);
+  --color-link: var(--link);
+  --color-tape: var(--tape);
+  --color-tape-foreground: var(--tape-foreground);
+  --color-warning-soft: var(--warning-soft);
   --color-sky: var(--sky);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -26,8 +32,13 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-edge: var(--destructive-edge);
+  --color-destructive-soft: var(--destructive-soft);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-overlay: var(--overlay);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -48,95 +59,138 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
   --radius-2xl: calc(var(--radius) + 0.5rem);
   --radius-3xl: calc(var(--radius) + 1rem);
   --radius-4xl: calc(var(--radius) + 1.5rem);
-  --shadow-soft: 0 1px 2px hsl(210 30% 10% / 0.06);
+  --shadow-soft: 0 1px 0 var(--border);
+  --ease-exit: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Paleta B, "Ingeniería". El uso de cada color está en docs/diseno.md y
+   globals.test.ts comprueba su contraste. */
 :root {
   --radius: 0.5rem;
-  --background: hsl(210 63% 97%);
-  --foreground: hsl(215 47% 16%);
-  --card: hsl(210 50% 99%);
-  --card-foreground: hsl(215 47% 16%);
-  --popover: hsl(210 50% 99%);
-  --popover-foreground: hsl(215 47% 16%);
-  --primary: hsl(43 78% 60%);
-  --primary-soft: hsl(44 83% 79%);
-  --primary-foreground: hsl(215 47% 16%);
-  --secondary: hsl(210 75% 94%);
-  --secondary-foreground: hsl(215 47% 16%);
-  --muted: hsl(210 75% 94%);
-  --muted-foreground: hsl(215 22% 39%);
-  --accent: hsl(210 75% 94%);
-  --accent-foreground: hsl(215 47% 16%);
-  --destructive: hsl(4 60% 50%);
-  --destructive-foreground: hsl(210 50% 99%);
-  --success: hsl(155 42% 38%);
-  --success-foreground: hsl(210 50% 99%);
-  --border: hsl(210 46% 90%);
-  --input: hsl(210 46% 90%);
-  --ring: hsl(215 47% 16%);
-  --sky: hsl(209 71% 91%);
-  --sidebar: hsl(210 50% 99%);
-  --sidebar-foreground: hsl(215 47% 16%);
-  --sidebar-primary: hsl(43 78% 60%);
-  --sidebar-primary-foreground: hsl(215 47% 16%);
-  --sidebar-accent: hsl(209 71% 91%);
-  --sidebar-accent-foreground: hsl(215 47% 16%);
-  --sidebar-border: hsl(210 46% 90%);
-  --sidebar-ring: hsl(215 47% 16%);
-  --chart-1: hsl(43 78% 60%);
-  --chart-2: hsl(209 71% 55%);
-  --chart-3: hsl(155 42% 38%);
-  --chart-4: hsl(215 47% 16%);
-  --chart-5: hsl(4 60% 50%);
+  --background: #f5f7fb;
+  --foreground: #111c33;
+  --card: #ffffff;
+  --muted: #e6ebf4;
+  --muted-foreground: #4b5872;
+  --sky: #d6e2fb;
+  --border: #d5dce9;
+  --input: #72809a;
+  --ring: #111c33;
+  --primary: #1d4ed8;
+  --primary-hover: #163eb0;
+  --primary-edge: #163ba6;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e3ebfd;
+  --link: #1d4ed8;
+  --tape: #f5a623;
+  --tape-foreground: #111c33;
+  --warning-soft: #fdeccd;
+  --success: #1a7a4c;
+  --success-foreground: #ffffff;
+  --success-soft: #dcf3e6;
+  --destructive: #bd3a26;
+  --destructive-hover: #9a2e1d;
+  --destructive-edge: #822413;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #fce5e0;
+  --overlay: #000000cc;
+
+  /* Nombres que esperan los componentes de shadcn: repiten los de arriba. */
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --chart-1: var(--primary);
+  --chart-2: var(--tape);
+  --chart-3: var(--success);
+  --chart-4: var(--muted-foreground);
+  --chart-5: var(--destructive);
 }
 
 .dark {
-  --background: hsl(215 51% 11%);
-  --foreground: hsl(210 53% 94%);
-  --card: hsl(215 47% 15%);
-  --card-foreground: hsl(210 53% 94%);
-  --popover: hsl(215 47% 15%);
-  --popover-foreground: hsl(210 53% 94%);
-  --primary: hsl(43 78% 60%);
-  --primary-soft: hsl(43 45% 28%);
-  --primary-foreground: hsl(215 51% 11%);
-  --secondary: hsl(215 46% 20%);
-  --secondary-foreground: hsl(210 53% 94%);
-  --muted: hsl(215 46% 20%);
-  --muted-foreground: hsl(213 32% 70%);
-  --accent: hsl(215 46% 20%);
-  --accent-foreground: hsl(210 53% 94%);
-  --destructive: hsl(4 60% 58%);
-  --destructive-foreground: hsl(215 51% 11%);
-  --success: hsl(155 42% 48%);
-  --success-foreground: hsl(215 51% 11%);
-  --border: hsl(217 42% 22%);
-  --input: hsl(217 42% 22%);
-  --ring: hsl(43 78% 60%);
-  --sky: hsl(213 49% 25%);
-  --sidebar: hsl(215 47% 15%);
-  --sidebar-foreground: hsl(210 53% 94%);
-  --sidebar-primary: hsl(43 78% 60%);
-  --sidebar-primary-foreground: hsl(215 51% 11%);
-  --sidebar-accent: hsl(213 49% 25%);
-  --sidebar-accent-foreground: hsl(210 53% 94%);
-  --sidebar-border: hsl(217 42% 22%);
-  --sidebar-ring: hsl(43 78% 60%);
-  --chart-1: hsl(43 78% 60%);
-  --chart-2: hsl(209 71% 65%);
-  --chart-3: hsl(155 42% 48%);
-  --chart-4: hsl(210 53% 94%);
-  --chart-5: hsl(4 60% 58%);
+  --background: #000000;
+  --foreground: #f5f5f5;
+  --card: #111111;
+  --muted: #222222;
+  --muted-foreground: #b5b5b5;
+  --sky: #3d3d3d;
+  --border: #2e2e2e;
+  --input: #7d7d7d;
+  --ring: #f5f5f5;
+  --primary: #3568ee;
+  --primary-hover: #2954c3;
+  --primary-edge: #5f8bff;
+  --primary-foreground: #ffffff;
+  --primary-soft: #15213f;
+  --link: #8fb1ff;
+  --tape: #f5a623;
+  --tape-foreground: #1a1000;
+  --warning-soft: #352405;
+  --success: #5bd097;
+  --success-foreground: #000000;
+  --success-soft: #0f2e20;
+  --destructive: #ff9583;
+  --destructive-hover: #ffa494;
+  --destructive-edge: #ff9583;
+  --destructive-foreground: #000000;
+  --destructive-soft: #3d1a14;
+  --overlay: #000000cc;
+}
+
+@keyframes tape-extend {
+  from {
+    width: 0;
+  }
+}
+
+/* Cinta del flexómetro. El gancho es del color del texto para destacar sobre la
+   pista en ambos modos; una línea lo separa de la cinta. */
+@utility tape {
+  border-right: 4px solid var(--foreground);
+  background:
+    linear-gradient(var(--tape-foreground) 0 0) right / 2px 100% no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 39px,
+        var(--tape-foreground) 39px 40px
+      )
+      left bottom / 100% 65% no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 7px,
+        var(--tape-foreground) 7px 8px
+      )
+      left bottom / 100% 30% no-repeat,
+    var(--tape);
+  background-origin: padding-box;
+  background-clip: padding-box;
+  animation: tape-extend 500ms var(--ease-exit);
+  transition: width 500ms var(--ease-exit);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
   }
 
   html {
@@ -154,6 +208,8 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    /* Sin esto, una animación infinita a esa velocidad parpadea. */
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

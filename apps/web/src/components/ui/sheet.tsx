@@ -27,7 +27,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
     <SheetPrimitive.Backdrop
       data-slot="sheet-overlay"
       className={cn(
-        "data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 fixed inset-0 z-50 bg-black/80 duration-300",
+        "data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 bg-overlay fixed inset-0 z-50 duration-300",
         className,
       )}
       {...props}
@@ -36,7 +36,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
 }
 
 const sheetVariants = cva(
-  "fixed z-50 flex flex-col gap-4 overflow-y-auto bg-background p-6 shadow-lg ease-in-out outline-none data-open:animate-in data-open:duration-500 data-closed:animate-out data-closed:duration-300",
+  "fixed z-50 flex flex-col gap-4 overflow-y-auto bg-background p-6 ease-in-out outline-none data-open:animate-in data-open:duration-500 data-closed:animate-out data-closed:duration-300",
   {
     variants: {
       side: {
@@ -72,7 +72,7 @@ function SheetContent({
         {children}
         <SheetPrimitive.Close
           data-slot="sheet-close"
-          className="focus-visible:ring-ring/50 absolute top-2 right-2 grid size-11 cursor-pointer place-items-center rounded-lg opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:ring-3"
+          className="text-muted-foreground hover:bg-muted hover:text-foreground absolute top-2 right-2 grid size-11 cursor-pointer place-items-center rounded-lg transition-colors"
         >
           <XIcon className="size-5" aria-hidden />
           <span className="sr-only">Cerrar</span>
@@ -128,7 +128,7 @@ function SheetDescription({
   return (
     <SheetPrimitive.Description
       data-slot="sheet-description"
-      className={cn("text-muted-foreground text-sm", className)}
+      className={cn("text-muted-foreground text-base", className)}
       {...props}
     />
   );

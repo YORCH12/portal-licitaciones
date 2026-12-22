@@ -23,7 +23,7 @@ export function ErrorState({
       className="border-border bg-card grid justify-items-center gap-3 rounded-lg border px-6 py-12 text-center"
     >
       {pose ? (
-        <Mascot pose={pose} size="sm" />
+        <Mascot pose={pose} size="sm" framed />
       ) : (
         <WarningCircle size={24} className="text-destructive" aria-hidden />
       )}

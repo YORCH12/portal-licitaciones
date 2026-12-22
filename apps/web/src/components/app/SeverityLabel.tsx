@@ -12,7 +12,7 @@ const map = {
   medium: {
     label: "Riesgo medio",
     Icon: Warning,
-    cls: "bg-primary text-primary-foreground",
+    cls: "bg-tape text-tape-foreground",
   },
   low: {
     label: "Riesgo bajo",

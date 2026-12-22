@@ -21,7 +21,7 @@ export function EmptyState({
   return (
     <div className="border-border bg-card grid justify-items-center gap-3 rounded-lg border border-dashed px-6 py-12 text-center">
       {pose ? (
-        <Mascot pose={pose} size="sm" />
+        <Mascot pose={pose} size="sm" framed />
       ) : (
         icon && <div className="text-muted-foreground">{icon}</div>
       )}
