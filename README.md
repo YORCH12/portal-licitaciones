@@ -30,21 +30,54 @@ los nueve módulos y [CLAUDE.md](./CLAUDE.md) para las reglas de trabajo.
 Desde la raíz del repositorio:
 
 ```sh
-cp .env.example .env
 corepack enable pnpm
 pnpm install --frozen-lockfile
 supabase start
 supabase status
 ```
 
-Completa `.env` con la URL local, la clave anon y la clave service role que
-muestra `supabase status`. Configura `DATABASE_URL` con la cadena local para
-desarrollo; conserva la cadena del pooler de Supabase para entornos remotos. No
-uses ni compartas la clave service role en el navegador.
+### Variables de entorno
 
-Para desarrollo local, `DATABASE_URL` puede ser
-`postgresql+asyncpg://postgres:postgres@127.0.0.1:54322/postgres`. La cadena de
-pooler transaccional se usa en entornos remotos.
+La web y la API leen archivos distintos. `.env.example` está dividido en esos
+dos grupos. Next.js solo carga los archivos `.env*` de `apps/web`, así que el
+`.env` de la raíz no le llega a la web.
+
+#### Web: `apps/web/.env.local`
+
+Créalo desde la raíz. El comando copia solo las variables `NEXT_PUBLIC_*` y
+sobrescribe el archivo si ya existe:
+
+```sh
+grep '^NEXT_PUBLIC_' .env.example > apps/web/.env.local
+```
+
+| Variable | Valor local |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL de la API que muestra `supabase status` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | clave anon que muestra `supabase status` |
+| `NEXT_PUBLIC_API_URL` | `http://localhost:8000` (el código web aún no la usa) |
+
+Estos valores quedan visibles en el navegador. Nunca pongas aquí la clave
+service role ni la cadena de la base de datos. Reinicia `pnpm --filter web dev`
+después de cambiar el archivo; en producción, vuelve a ejecutar el build.
+
+#### API: `.env` en la raíz
+
+```sh
+cp .env.example .env
+```
+
+La API ignora las líneas `NEXT_PUBLIC_*` de este archivo; puedes borrarlas.
+
+| Variable | Valor local |
+| --- | --- |
+| `DATABASE_URL` | `postgresql+asyncpg://postgres:postgres@127.0.0.1:54322/postgres` |
+| `SUPABASE_JWKS_URL` | `http://127.0.0.1:54321/auth/v1/.well-known/jwks.json` |
+| `CORS_ORIGINS` | `http://localhost:3000` |
+| `SUPABASE_SERVICE_ROLE_KEY` | clave service role de `supabase status` (la API aún no la lee) |
+
+La clave service role es solo de servidor: no la uses ni la compartas en el
+navegador. La cadena del pooler transaccional se usa en entornos remotos.
 
 Inicia la web en una terminal desde la raíz:
 
@@ -84,13 +117,18 @@ supabase link --project-ref <project-ref>
 ```
 
 La CLI puede solicitar la contraseña de base de datos de forma interactiva. No
-la pases en comandos ni la guardes en el repositorio. Usa `.env` local, el
-Dashboard de Supabase y los secretos protegidos del entorno de despliegue.
-Para un proyecto remoto, usa la URL `https://<project-ref>.supabase.co` en
-`NEXT_PUBLIC_SUPABASE_URL`, su endpoint
-`https://<project-ref>.supabase.co/auth/v1/.well-known/jwks.json` en
-`SUPABASE_JWKS_URL` y la cadena de conexión del pooler transaccional en
-`DATABASE_URL`.
+la pases en comandos ni la guardes en el repositorio. Usa los archivos locales
+descritos arriba, el Dashboard de Supabase y los secretos protegidos del entorno
+de despliegue.
+
+Para un proyecto remoto:
+
+- Web (`apps/web/.env.local`): `https://<project-ref>.supabase.co` en
+  `NEXT_PUBLIC_SUPABASE_URL` y la clave anon del proyecto en
+  `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+- API (`.env`): `https://<project-ref>.supabase.co/auth/v1/.well-known/jwks.json`
+  en `SUPABASE_JWKS_URL` y la cadena del pooler transaccional en `DATABASE_URL`.
+
 Activa RLS y añade políticas explícitas para cada tabla nueva. Usa Supabase
 Storage para documentos; la decisión de proveedor de video queda pendiente.
 

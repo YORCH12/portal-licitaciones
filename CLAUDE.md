@@ -62,3 +62,11 @@ integraciones externas.
   generar `apps/web/src/lib/api/schema.d.ts`.
 - Ejecuta las comprobaciones relevantes de lint, tipos y pruebas antes de cerrar
   un cambio.
+
+## Reglas de trabajo con Claude
+
+- No ejecutes ningún comando de git. Los ejecuta el usuario.
+- Si sugieres un mensaje de commit, no incluyas "Co-Authored-By" ni menciones a
+  Claude.
+- Las tareas están en `docs/tareas.md`. Con `/tarea` las implementa el agente
+  `integrador` y las aprueba el agente `revisor`.

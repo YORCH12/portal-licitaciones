@@ -26,3 +26,6 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# Marca de trabajo de los agentes
+.claude/.inicio-tarea

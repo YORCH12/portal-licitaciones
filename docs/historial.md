@@ -61,3 +61,11 @@
   - Aplicar al remoto dev en orden y activar el hook en el dashboard.
   - Unificar OpenAPI YAML/JSON y generar tipos de Supabase.
   - Hacer push de los 7 commits locales.
+
+## 2026-12-21: Lectura anónima del catálogo y ajustes visuales
+- Contexto: las consultas sin sesión a planes, cursos, secciones y lecciones
+  fallaban con `permission denied for function is_admin`.
+- Decisión o entregable: migración `20261221000000_anon_catalog_access.sql`;
+  radio base 0.5rem, `Input` de 44 px y sombra `soft` como en la maqueta.
+- Verificación: pgTAP en Supabase local, 17 de 17 pruebas superadas.
+- Pendientes: aplicar la migración al remoto.

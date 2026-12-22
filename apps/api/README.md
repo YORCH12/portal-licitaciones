@@ -11,9 +11,10 @@ supabase start
 supabase status
 ```
 
-Configura `.env` con la URL local, la clave anon y la clave service role
-mostradas por `supabase status`. La clave service role es solo para el servidor
-y no debe enviarse al navegador.
+La API lee `.env` en la raíz del repositorio; usa el grupo de API de
+`.env.example`. Las variables de la web van aparte, en `apps/web/.env.local`
+(ver el README de la raíz). La clave service role es solo para el servidor y no
+debe enviarse al navegador.
 
 Para vincular un proyecto remoto, desde la raíz:
 

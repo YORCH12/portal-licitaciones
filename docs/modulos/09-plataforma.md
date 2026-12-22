@@ -51,3 +51,6 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
 ## Registro de avances
 
 - 2026-10-03: se creó la base técnica y la prueba asíncrona del endpoint.
+- 2026-12-21: se separó la documentación de variables de entorno. La web usa
+  `apps/web/.env.local` (solo `NEXT_PUBLIC_*`) y la API usa `.env` en la raíz;
+  `.env.example` agrupa ambas por separado.

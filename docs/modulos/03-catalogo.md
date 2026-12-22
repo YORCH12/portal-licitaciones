@@ -43,3 +43,6 @@ miembros.
 ## Registro de avances
 
 - 2026-10-03: se creó la estructura vacía del módulo.
+- 2026-12-21: se separaron las políticas de lectura de `anon` y `authenticated`
+  para que el catálogo publicado sea legible sin sesión. Pendiente aplicar la
+  migración al proyecto remoto.
