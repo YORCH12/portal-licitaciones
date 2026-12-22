@@ -1,4 +1,4 @@
-# Módulos del portal
+# Módulos de APCOM
 
 El proyecto se divide en nueve módulos con responsabilidades y dependencias
 documentadas. Todos están en fase de base: todavía no contienen lógica de

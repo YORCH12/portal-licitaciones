@@ -15,7 +15,7 @@ Interfaz migrada desde la maqueta, con datos simulados.
 
 ## Objetivo
 
-Presentar el propósito y la oferta del portal a personas visitantes.
+Presentar el propósito y la oferta de APCOM a personas visitantes.
 
 ## Alcance
 
@@ -27,7 +27,7 @@ Presentar el propósito y la oferta del portal a personas visitantes.
   aviso; no hay registro, sesión ni cobros. En T15 pasan a ser enlaces.
 - Provisional, por revisar antes de publicar: respuestas frecuentes (pendientes
   de revisión legal), datos del instructor (`brand.instructor`), precios de
-  ejemplo y correo de contacto `contacto@cuantia.example`.
+  ejemplo y correo de contacto `contacto@apcom.example`.
 - No incluye captura de leads ni analítica de terceros.
 
 ## Entidades y endpoints
@@ -52,3 +52,5 @@ Presentar el propósito y la oferta del portal a personas visitantes.
 
 - 2026-10-03: se creó la página placeholder pública.
 - 2026-12-21: se migraron la landing y las páginas legales (T12).
+- 2026-12-21: el producto pasa a llamarse APCOM en la marca, los títulos y los
+  metadatos de la web (R03b). La marca sale de `brand.name`.

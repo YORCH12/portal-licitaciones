@@ -1,10 +1,9 @@
 export const brand = {
-  // Nombre provisional del portal.
-  name: "Cuantía",
+  name: "APCOM",
   tagline: "Gestión de proyectos y licitaciones de obra con IA",
   currency: "MXN",
   locale: "es",
-  contactEmail: "contacto@cuantia.example",
+  contactEmail: "contacto@apcom.example",
   // Mascota: nombre provisional.
   mascot: {
     name: "Casquito",

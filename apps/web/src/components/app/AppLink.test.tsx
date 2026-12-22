@@ -32,7 +32,7 @@ describe("AppLink", () => {
     ["/app/curs", false],
     ["/", false],
     ["/app/cursos#temario", false],
-    ["mailto:contacto@cuantia.example", false],
+    ["mailto:contacto@apcom.example", false],
   ])("no marca %s (exact: %s)", (href, exact) => {
     const link = renderLink(href, exact);
 

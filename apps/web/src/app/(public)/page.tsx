@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { brand } from "@/config/brand";
 import { listPublishedCourses } from "@/features/catalog/mock";
 import { BentoSection } from "@/features/landing/components/BentoSection";
 import { CurriculumSection } from "@/features/landing/components/CurriculumSection";
@@ -9,14 +10,14 @@ import { InstructorSection } from "@/features/landing/components/InstructorSecti
 import { PlansSection } from "@/features/landing/components/PlansSection";
 import { listPlans } from "@/features/subscriptions/mock";
 
-const title = "Cuantía: licitaciones de obra con método y con IA";
+const title = `${brand.name}: licitaciones de obra con método y con IA`;
 const description =
   "Clases en video, formatos descargables y un analizador con IA que marca riesgos en tus bases antes de ofertar.";
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description, type: "website" },
+  openGraph: { title, description, type: "website", siteName: brand.name },
   twitter: { card: "summary" },
 };
 

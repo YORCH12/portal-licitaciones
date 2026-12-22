@@ -1,4 +1,4 @@
-# Portal de Gestión de Proyectos y Licitaciones de Obra
+# APCOM: gestión de proyectos y licitaciones de obra
 
 Monorepo base para un portal de membresía sobre gestión de proyectos y
 licitaciones de obra. Esta etapa establece la arquitectura, el contrato entre

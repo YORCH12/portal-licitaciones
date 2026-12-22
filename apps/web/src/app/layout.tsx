@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Outfit } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { brand } from "@/config/brand";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -14,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gestión de Proyectos y Licitaciones",
-  description:
-    "Portal de membresía para gestión de proyectos y licitaciones de obra.",
+  title: `${brand.name} | Gestión de proyectos y licitaciones`,
+  applicationName: brand.name,
+  description: `${brand.name}: membresía de gestión de proyectos y licitaciones de obra.`,
 };
 
 export default function RootLayout({
