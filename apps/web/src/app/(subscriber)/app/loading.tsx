@@ -6,7 +6,7 @@ export default function Loading() {
     <PanelContainer>
       <div className="grid gap-6" aria-busy="true">
         <Skeleton className="h-48" />
-        <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
           <Skeleton className="h-56" />
           <Skeleton className="h-56" />
         </div>

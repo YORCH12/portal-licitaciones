@@ -46,3 +46,6 @@ Definir cómo se organiza y se presenta el contenido audiovisual del portal.
   `/app/cursos/[courseSlug]/[lessonId]` (`features/video`) con reproductor
   simulado. El avance es de ejemplo y marcar una lección como vista no se
   guarda. El proveedor de video sigue pendiente.
+- 2026-12-21: marcar una lección como vista actualiza el avance simulado de todas
+  las pantallas (`features/platform/demo-progress.ts`). No se envía a ningún
+  servidor. El rediseño de la lección es R07.

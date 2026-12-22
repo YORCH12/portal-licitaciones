@@ -1,25 +1,26 @@
 // @boundary: server
+import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
+
 import { AppImage } from "@/components/app/AppImage";
 import { AppLink } from "@/components/app/AppLink";
 import { Progress } from "@/components/ui/progress";
-import { formatDuration } from "@/lib/format";
 import type { Course } from "@/types/domain";
 
 export function CourseCard({
   course,
   done,
+  total,
   heading: Heading = "h2",
-  showDuration = false,
 }: {
   course: Course;
   done: number;
+  total: number;
   heading?: "h2" | "h3";
-  showDuration?: boolean;
 }) {
   return (
     <AppLink
       href={`/app/cursos/${course.slug}`}
-      className="border-border bg-card hover:border-foreground/30 focus-visible:ring-ring grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-lg border transition-colors focus-visible:ring-2 focus-visible:outline-none"
+      className="bg-card hover:border-input grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-xl border transition-colors duration-120"
     >
       <AppImage
         src={course.coverUrl}
@@ -28,25 +29,35 @@ export function CourseCard({
         height={360}
         className="aspect-video w-full object-cover"
       />
-      <div className="grid content-between gap-4 p-4">
-        <div className="grid gap-1">
-          <Heading className="leading-snug font-semibold">
-            {course.title}
-          </Heading>
-          {showDuration && (
-            <p className="text-muted-foreground text-sm">
-              {formatDuration(course.totalMinutes)} de clase
-            </p>
+      <div className="grid content-between gap-4 p-5">
+        <Heading className="text-lg leading-snug font-semibold">
+          {course.title}
+        </Heading>
+        <div className="grid gap-1.5 text-sm tabular-nums">
+          {total === 0 ? (
+            <span className="text-muted-foreground">En preparación</span>
+          ) : done === total ? (
+            <span className="flex items-center gap-1.5 font-semibold">
+              <CheckCircle
+                size={18}
+                weight="fill"
+                className="text-success"
+                aria-hidden
+              />
+              Curso terminado
+            </span>
+          ) : done === 0 ? (
+            <span className="text-muted-foreground">
+              {total} {total === 1 ? "lección" : "lecciones"}
+            </span>
+          ) : (
+            <>
+              <span className="text-muted-foreground">
+                {done} de {total} lecciones
+              </span>
+              <Progress value={done} max={total} aria-hidden />
+            </>
           )}
-        </div>
-        <div className="grid gap-1.5">
-          <span className="text-muted-foreground text-sm">
-            {done} de {course.lessonCount} lecciones
-          </span>
-          <Progress
-            value={Math.round((done / course.lessonCount) * 100)}
-            aria-hidden
-          />
         </div>
       </div>
     </AppLink>

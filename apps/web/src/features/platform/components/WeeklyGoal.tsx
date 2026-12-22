@@ -21,11 +21,13 @@ const week = [
 // Meta semanal, sin racha: un día sin actividad no se señala como fallo.
 export function WeeklyGoal({
   studiedDays,
+  today,
   goal,
   onGoalChange,
 }: {
   // Días con actividad: 0 es lunes y 6 es domingo.
   studiedDays: number[];
+  today?: number;
   goal: WeeklyGoalDays;
   onGoalChange: (goal: WeeklyGoalDays) => void;
 }) {
@@ -53,9 +55,18 @@ export function WeeklyGoal({
               >
                 {studied ? <Check size={16} weight="bold" aria-hidden /> : null}
               </span>
-              <span aria-hidden>{letter}</span>
+              <span
+                aria-hidden
+                className={cn(
+                  i === today && "border-link border-b-2 px-1 font-bold",
+                )}
+              >
+                {letter}
+              </span>
               <span className="sr-only">
-                {day}: {studied ? "estudiaste" : "sin actividad"}
+                {day}
+                {i === today ? ", hoy" : ""}:{" "}
+                {studied ? "estudiaste" : "sin actividad"}
               </span>
             </li>
           );

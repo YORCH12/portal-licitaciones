@@ -1,7 +1,7 @@
 // @boundary: client (motivo: estado | eventos)
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle, Circle, Play } from "@phosphor-icons/react/dist/ssr";
 import { toast } from "sonner";
 
@@ -10,6 +10,11 @@ import { AppLink } from "@/components/app/AppLink";
 import { PanelContainer } from "@/components/app/PageHeader";
 import { ResourceList } from "@/components/app/ResourceList";
 import { Button, buttonVariants } from "@/components/ui/button";
+import {
+  markLesson,
+  openLesson,
+  useDemoProgress,
+} from "@/features/platform/demo-progress";
 import { cn } from "@/lib/utils";
 import type { Course, Lesson, Resource } from "@/types/domain";
 
@@ -19,7 +24,6 @@ interface LessonViewProps {
   course: Course;
   lessons: Lesson[];
   lesson: Lesson;
-  completedLessonIds: string[];
   resources: Resource[];
 }
 
@@ -28,22 +32,22 @@ export function LessonView({
   course,
   lessons,
   lesson,
-  completedLessonIds,
   resources,
 }: LessonViewProps) {
-  const [completed, setCompleted] = useState(() =>
-    completedLessonIds.includes(lesson.id),
-  );
+  const { completedLessonIds } = useDemoProgress();
+  const completed = completedLessonIds.includes(lesson.id);
   const [saving, setSaving] = useState(false);
   const courseHref = `/app/cursos/${course.slug}`;
   const index = lessons.findIndex((l) => l.id === lesson.id);
   const prev = lessons[index - 1];
   const next = lessons[index + 1];
 
+  useEffect(() => openLesson(lesson.id), [lesson.id]);
+
   const toggle = async () => {
     setSaving(true);
     await setLessonCompleted({ lessonId: lesson.id, completed: !completed });
-    setCompleted(!completed);
+    markLesson(lesson.id, !completed);
     setSaving(false);
     toast(
       !completed
@@ -57,7 +61,7 @@ export function LessonView({
       <AppLink
         href={courseHref}
         exact
-        className="text-muted-foreground hover:text-foreground text-sm"
+        className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center justify-self-start text-sm"
       >
         Volver al curso
       </AppLink>
@@ -139,12 +143,20 @@ export function LessonView({
             ) : (
               <span />
             )}
-            {next && (
+            {next ? (
               <AppLink
                 href={`${courseHref}/${next.id}`}
                 className={cn(buttonVariants(), "justify-self-end")}
               >
                 Siguiente lección
+              </AppLink>
+            ) : (
+              <AppLink
+                href={courseHref}
+                exact
+                className={cn(buttonVariants(), "justify-self-end")}
+              >
+                Ir al curso
               </AppLink>
             )}
           </nav>
@@ -155,9 +167,7 @@ export function LessonView({
           <ol className="divide-border border-border bg-card divide-y rounded-lg border">
             {lessons.map((l) => {
               const current = l.id === lesson.id;
-              const done = current
-                ? completed
-                : completedLessonIds.includes(l.id);
+              const done = completedLessonIds.includes(l.id);
               return (
                 <li key={l.id}>
                   <AppLink

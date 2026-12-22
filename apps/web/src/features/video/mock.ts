@@ -1,15 +1,12 @@
-// Datos de ejemplo. El avance no se guarda: la escritura es simulada.
+// Datos de ejemplo: punto de partida del avance simulado, que en pantalla lleva
+// features/platform/demo-progress.ts. La escritura no llega a ningún servidor.
 import type { LessonProgress } from "@/types/domain";
 
-const progress: LessonProgress = {
+export const demoProgress: LessonProgress = {
   completedLessonIds: ["l1", "l2", "l4"],
   lastLessonId: "l3",
   lastPositionMin: 7,
 };
-
-export async function getMyProgress(): Promise<LessonProgress> {
-  return progress;
-}
 
 export async function setLessonCompleted(input: {
   lessonId: string;

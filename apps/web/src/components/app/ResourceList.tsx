@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import type { Resource } from "@/types/domain";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatSize } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { ResourceKindIcon, kindLabel } from "./ResourceKindIcon";
 
 // Tabla en escritorio, tarjetas en móvil.
@@ -25,14 +26,19 @@ export function ResourceList({
       {items.map((r) => (
         <li
           key={r.id}
-          className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-4 md:grid-cols-[auto_minmax(0,1fr)_5rem_5rem_7rem_auto]"
+          className={cn(
+            "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-4",
+            showDate
+              ? "md:grid-cols-[auto_minmax(0,1fr)_5rem_5rem_7rem_auto]"
+              : "md:grid-cols-[auto_minmax(0,1fr)_4rem_5rem_auto]",
+          )}
         >
           <span className="bg-muted text-muted-foreground grid h-10 w-10 place-items-center rounded-md">
             <ResourceKindIcon kind={r.kind} />
           </span>
           <div className="grid min-w-0 gap-0.5">
-            <span className="truncate font-medium">{r.title}</span>
-            <span className="text-muted-foreground text-xs md:hidden">
+            <span className="leading-snug font-medium">{r.title}</span>
+            <span className="text-muted-foreground text-sm md:hidden">
               {kindLabel[r.kind]} · {formatSize(r.sizeKb)}
             </span>
           </div>
@@ -42,9 +48,11 @@ export function ResourceList({
           <span className="text-muted-foreground hidden text-sm tabular-nums md:block">
             {formatSize(r.sizeKb)}
           </span>
-          <span className="text-muted-foreground hidden text-sm md:block">
-            {showDate ? formatDate(r.createdAt) : ""}
-          </span>
+          {showDate && (
+            <span className="text-muted-foreground hidden text-sm md:block">
+              {formatDate(r.createdAt)}
+            </span>
+          )}
           <Button
             variant="outline"
             size="icon"

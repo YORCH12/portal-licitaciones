@@ -1,114 +1,72 @@
 // @boundary: server
-import {
-  CheckCircle,
-  Circle,
-  ListBullets,
-} from "@phosphor-icons/react/dist/ssr";
+import { CaretLeft } from "@phosphor-icons/react/dist/ssr";
 
-import { AppImage } from "@/components/app/AppImage";
 import { AppLink } from "@/components/app/AppLink";
 import { EmptyState } from "@/components/app/EmptyState";
 import { PanelContainer } from "@/components/app/PageHeader";
 import { ResourceList } from "@/components/app/ResourceList";
+import { DemoNotice } from "@/features/platform/components/DemoNotice";
+import { DemoWeeklyGoal } from "@/features/platform/components/DemoWeeklyGoal";
 import { listResources } from "@/features/resources/mock";
-import { getMyProgress } from "@/features/video/mock";
-import { formatDuration } from "@/lib/format";
 import type { Course } from "@/types/domain";
 
 import { listPublishedLessons } from "../mock";
+import { CourseOverview } from "./CourseOverview";
+import { CourseRoute } from "./CourseRoute";
+
+const sectionTitle = "text-[1.375rem] leading-tight font-bold";
 
 export async function CourseView({ course }: { course: Course }) {
-  const [lessons, progress, resources] = await Promise.all([
+  const [lessons, resources] = await Promise.all([
     listPublishedLessons(course.id),
-    getMyProgress(),
     listResources({ courseId: course.id }),
   ]);
 
   return (
     <PanelContainer>
-      <AppLink
-        href="/app/cursos"
-        exact
-        className="text-muted-foreground hover:text-foreground text-sm"
-      >
-        Volver a cursos
-      </AppLink>
-      <div className="grid gap-8">
-        <header className="grid gap-6 md:grid-cols-[1fr_20rem] md:items-center">
-          <div className="grid gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
-              {course.title}
-            </h1>
-            <p className="text-muted-foreground max-w-[60ch]">
-              {course.summary}
-            </p>
-            <p className="text-muted-foreground text-sm">
-              {course.lessonCount} lecciones ·{" "}
-              {formatDuration(course.totalMinutes)}
-            </p>
-          </div>
-          <AppImage
-            src={course.coverUrl}
-            alt=""
-            width={640}
-            height={360}
-            className="aspect-video w-full rounded-lg object-cover"
-          />
-        </header>
+      <DemoNotice />
+      <div className="grid gap-3">
+        <AppLink
+          href="/app/cursos"
+          exact
+          className="text-link inline-flex min-h-11 items-center gap-1 justify-self-start font-semibold underline-offset-4 hover:underline"
+        >
+          <CaretLeft weight="bold" aria-hidden /> Mis cursos
+        </AppLink>
+        <CourseOverview course={course} lessons={lessons} />
+      </div>
 
-        <section aria-labelledby="lessons" className="grid gap-3">
-          <h2 id="lessons" className="text-lg font-semibold">
-            Lecciones
-          </h2>
-          {lessons.length === 0 ? (
-            <EmptyState
-              icon={<ListBullets size={28} aria-hidden />}
-              title="Las lecciones se publican pronto"
-              description="El instructor está preparando este curso. Vuelve en unos días."
-            />
-          ) : (
-            <ol className="divide-border border-border bg-card divide-y rounded-lg border">
-              {lessons.map((l) => (
-                <li key={l.id}>
-                  <AppLink
-                    href={`/app/cursos/${course.slug}/${l.id}`}
-                    className="hover:bg-muted/50 grid min-h-14 grid-cols-[auto_1fr_auto] items-center gap-3 p-4"
-                  >
-                    {progress.completedLessonIds.includes(l.id) ? (
-                      <CheckCircle
-                        size={20}
-                        weight="fill"
-                        className="text-success"
-                        aria-label="Vista"
-                      />
-                    ) : (
-                      <Circle
-                        size={20}
-                        className="text-muted-foreground"
-                        aria-label="Pendiente"
-                      />
-                    )}
-                    <span className="font-medium">
-                      {l.order}. {l.title}
-                    </span>
-                    <span className="text-muted-foreground text-sm tabular-nums">
-                      {l.durationMin} min
-                    </span>
-                  </AppLink>
-                </li>
-              ))}
-            </ol>
-          )}
-        </section>
-
-        {resources.length > 0 && (
-          <section aria-labelledby="res" className="grid gap-3">
-            <h2 id="res" className="text-lg font-semibold">
-              Material del curso
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_21rem]">
+        <div className="grid content-start gap-8">
+          <section aria-labelledby="lessons" className="grid gap-3">
+            <h2 id="lessons" className={sectionTitle}>
+              Lecciones
             </h2>
-            <ResourceList items={resources} showDate={false} />
+            {lessons.length === 0 ? (
+              <EmptyState
+                pose="think"
+                title="Curso en preparación"
+                description="Aún no tiene lecciones publicadas."
+              />
+            ) : (
+              <CourseRoute course={course} lessons={lessons} />
+            )}
           </section>
-        )}
+          {resources.length > 0 && (
+            <section aria-labelledby="res" className="grid gap-3">
+              <h2 id="res" className={sectionTitle}>
+                Material del curso
+              </h2>
+              <ResourceList items={resources} showDate={false} />
+            </section>
+          )}
+        </div>
+        <section aria-labelledby="week" className="grid content-start gap-3">
+          <h2 id="week" className={sectionTitle}>
+            Tu semana
+          </h2>
+          <DemoWeeklyGoal />
+        </section>
       </div>
     </PanelContainer>
   );

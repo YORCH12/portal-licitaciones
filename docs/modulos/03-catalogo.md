@@ -55,3 +55,8 @@ miembros.
   y `listAllLessons` (incluyen borradores) para el panel de administración.
 - 2026-12-21: `LessonRoute` dibuja el temario como ruta del curso, con todas las
   lecciones abiertas. Aún no se usa en pantallas; lo hará R05.
+- 2026-12-21: `/app/cursos/[courseSlug]` muestra cuánto llevas, qué lección sigue,
+  la ruta (`LessonRoute`), la meta semanal y, al terminar, "Curso terminado"
+  (R05). `next-lesson.ts` decide qué sigue: la primera lección sin ver. Las
+  pantallas del suscriptor cuentan las lecciones publicadas de ejemplo, no
+  `lessonCount`, que aún usan la landing y administración.

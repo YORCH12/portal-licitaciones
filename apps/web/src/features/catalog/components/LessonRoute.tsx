@@ -5,6 +5,8 @@ import { AppLink } from "@/components/app/AppLink";
 import { cn } from "@/lib/utils";
 import type { Lesson } from "@/types/domain";
 
+import { nextLesson } from "../next-lesson";
+
 const nodeStyles = {
   done: "border-success bg-success text-success-foreground",
   next: "border-primary-edge bg-primary text-primary-foreground",
@@ -22,7 +24,7 @@ export function LessonRoute({
   lessons: Lesson[];
   completedIds: string[];
 }) {
-  const nextId = lessons.find((l) => !completedIds.includes(l.id))?.id;
+  const nextId = nextLesson(lessons, completedIds)?.id;
   return (
     <ol
       aria-label="Lecciones del curso"

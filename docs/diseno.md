@@ -186,11 +186,11 @@ Las metas y los logros son de ejemplo; sus reglas se definen en R15.
 
 ## Casquito
 
-| Momento         | Pose         | Tamaño |
-| --------------- | ------------ | ------ |
-| Bienvenida      | `wave.webp`  | 160 px |
-| Vacío           | `think.webp` | 96 px  |
-| Curso terminado | `cheer.webp` | 96 px  |
+| Momento         | Pose         | Tamaño                 |
+| --------------- | ------------ | ---------------------- |
+| Bienvenida      | `wave.webp`  | 160 px; 96 px en móvil |
+| Vacío           | `think.webp` | 96 px                  |
+| Curso terminado | `cheer.webp` | 96 px                  |
 
 Fuera de esos momentos no aparece: ni en el temario, ni dando consejos, ni en
 administración, pagos, textos legales o acciones que borran. `read.webp` queda
@@ -250,11 +250,11 @@ Misma base, más densa:
 | ------------------------------------ | ----------------------------------------- | ------------------------------- |
 | Botones, campos, diálogos, etiquetas | `components/ui`                           | En uso                          |
 | Barra del flexómetro                 | `components/ui/progress`                  | En uso en las tarjetas de curso |
-| Flexómetro con texto                 | `components/app/TapeProgress`             | Lista para R05                  |
+| Flexómetro con texto                 | `components/app/TapeProgress`             | En uso                          |
 | Aviso                                | `components/app/Notice`                   | Lista para usar                 |
-| Medalla de logro                     | `components/app/AchievementBadge`         | Lista para R05                  |
-| Ruta del curso                       | `features/catalog/components/LessonRoute` | Lista para R05                  |
-| Meta semanal                         | `features/platform/components/WeeklyGoal` | Lista para R05                  |
+| Medalla de logro                     | `components/app/AchievementBadge`         | En uso                          |
+| Ruta del curso                       | `features/catalog/components/LessonRoute` | En uso                          |
+| Meta semanal                         | `features/platform/components/WeeklyGoal` | En uso                          |
 | Casquito con fondo de realce         | `components/app/Mascot`, con `framed`     | En uso en vacíos y errores      |
 
 Las rutas parten de `apps/web/src`.

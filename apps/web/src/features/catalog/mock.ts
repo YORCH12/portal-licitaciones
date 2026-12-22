@@ -1,6 +1,8 @@
 // Datos de ejemplo. Se sustituyen por el cliente generado desde OpenAPI.
 import type { Course, Lesson } from "@/types/domain";
 
+import type { CourseWithLessons } from "./next-lesson";
+
 const courses: Course[] = [
   {
     id: "c1",
@@ -97,6 +99,16 @@ export async function listPublishedLessons(
   return lessons
     .filter((l) => l.published && l.courseId === courseId)
     .sort((a, b) => a.order - b.order);
+}
+
+export async function listCoursesWithLessons(): Promise<CourseWithLessons[]> {
+  const published = await listPublishedCourses();
+  return Promise.all(
+    published.map(async (course) => ({
+      course,
+      lessons: await listPublishedLessons(course.id),
+    })),
+  );
 }
 
 // Lecturas de administración: incluyen borradores.

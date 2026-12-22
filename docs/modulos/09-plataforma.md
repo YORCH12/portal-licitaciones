@@ -140,3 +140,10 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
   cuenta es un icono del encabezado. El menú lateral contraído muestra el nombre
   al enfocar o pasar el cursor. `SideNav` se comparte con administración, así que
   esos cambios del menú lateral también se ven ahí.
+- 2026-12-21: `/app` es un prototipo con lo que sigue, la ruta del curso, la meta
+  semanal y tres logros (R05). El avance simulado vive en
+  `features/platform/demo-progress.ts`: se guarda en `sessionStorage`, dura lo que
+  la pestaña y se reinicia desde el aviso "Datos de ejemplo". La semana es fija
+  (hoy es jueves) para poder cumplir la meta al probar. Las reglas y los datos
+  reales son de R15. Se quitó "Nuevo en descargas" del inicio; sigue en
+  Descargas.
