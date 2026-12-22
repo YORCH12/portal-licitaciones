@@ -1,16 +1,39 @@
-export default function PublicPage() {
+import type { Metadata } from "next";
+
+import { listPublishedCourses } from "@/features/catalog/mock";
+import { BentoSection } from "@/features/landing/components/BentoSection";
+import { CurriculumSection } from "@/features/landing/components/CurriculumSection";
+import { FaqSection } from "@/features/landing/components/FaqSection";
+import { Hero } from "@/features/landing/components/Hero";
+import { InstructorSection } from "@/features/landing/components/InstructorSection";
+import { PlansSection } from "@/features/landing/components/PlansSection";
+import { listPlans } from "@/features/subscriptions/mock";
+
+const title = "Cuantía: licitaciones de obra con método y con IA";
+const description =
+  "Clases en video, formatos descargables y un analizador con IA que marca riesgos en tus bases antes de ofertar.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
+  twitter: { card: "summary" },
+};
+
+export default async function HomePage() {
+  const [courses, plans] = await Promise.all([
+    listPublishedCourses(),
+    listPlans(),
+  ]);
+
   return (
-    <main className="mx-auto flex min-h-screen max-w-5xl flex-col justify-center gap-4 px-6 py-16">
-      <p className="text-muted-foreground text-sm font-medium">
-        Portal de membresia
-      </p>
-      <h1 className="text-4xl font-semibold tracking-tight">
-        Gestion de proyectos y licitaciones de obra
-      </h1>
-      <p className="text-muted-foreground max-w-2xl">
-        Base tecnica del portal. El contenido y las funcionalidades del negocio
-        se incorporaran en fases posteriores.
-      </p>
-    </main>
+    <>
+      <Hero />
+      <BentoSection />
+      <CurriculumSection courses={courses} />
+      <InstructorSection />
+      <PlansSection plans={plans} />
+      <FaqSection />
+    </>
   );
 }

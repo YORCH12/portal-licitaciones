@@ -46,3 +46,10 @@ miembros.
 - 2026-12-21: se separaron las políticas de lectura de `anon` y `authenticated`
   para que el catálogo publicado sea legible sin sesión. Pendiente aplicar la
   migración al proyecto remoto.
+- 2026-12-21: se migraron de la maqueta las pantallas `/app/cursos` y
+  `/app/cursos/[courseSlug]` (`features/catalog/components`) con datos
+  simulados en `features/catalog/mock.ts`. No hay base de datos, sesión ni
+  control de membresía. `lessonCount` de cada curso no coincide con las
+  lecciones de ejemplo que existen.
+- 2026-12-21: `features/catalog/mock.ts` suma `listAllCourses`, `getCourseById`
+  y `listAllLessons` (incluyen borradores) para el panel de administración.

@@ -12,3 +12,5 @@ Tarea pedida: $ARGUMENTS (si está vacío, elige según las reglas de
    revisión. Máximo dos rondas; si sigue sin aprobar, detente y explícame.
 5. Si aprueba, márcala `por confirmar`, resume los cambios y sugiere un mensaje
    de commit. No tomes otra tarea ni ejecutes git.
+
+Si la tarea tiene columna `Modelo`, usa ese modelo en cada agente.

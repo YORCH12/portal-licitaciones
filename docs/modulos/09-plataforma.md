@@ -92,3 +92,33 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
   protegidas.** No se migraron `mock-session`, `RoleGate` ni `DevRoleSwitcher`;
   el acceso real es T15. El layout no muestra ningún nombre de persona, así que
   todavía no hay usuario ficticio.
+- 2026-12-21: `/app` muestra el inicio del suscriptor
+  (`features/platform/components/DashboardView`) con datos simulados, un usuario
+  ficticio y el saludo correspondiente. Las rutas migradas leen los datos en
+  Server Components y tienen `loading.tsx`, `error.tsx` y, las dinámicas,
+  `not-found.tsx`. No se migraron el estado de suscripción vencida del inicio ni
+  `RoleGate`: dependen de la sesión (T15). **Las rutas siguen sin protección.**
+- 2026-12-21: con `/app/biblioteca`, `/app/cuenta` y el analizador ya no quedan
+  enlaces del menú del suscriptor en 404. Cada ruta tiene `loading.tsx` y
+  `error.tsx`, y la de resultado, `not-found.tsx`. `/app/cuenta` se compone en
+  `features/platform/components/AccountView` a partir de identidad y
+  suscripciones. **Las rutas siguen sin protección.**
+- 2026-12-21: las rutas `(public)` usan `PublicLayout`
+  (`features/platform/components`) con navegación a secciones de la landing,
+  menú móvil, cambio de tema y pie con enlaces legales.
+- 2026-12-21: se corrigió la tipografía. Las variables de `next/font` pasan de
+  `<body>` a `<html>`, donde `globals.css` aplica `font-sans`; antes no se
+  resolvían y el texto salía con serifa en todo el portal.
+- 2026-12-21: `features/platform/components` suma `AdminLayout`,
+  `AdminMobileMenu` y `adminNav` para las rutas `(admin)`, que reutilizan
+  `SideNav`. **No hay sesión ni control de roles: `/admin` es público.**
+- 2026-12-21: se propuso la guía de diseño en `docs/diseno.md`, con muestra en
+  `/diseno` (`features/platform/components/diseno`). Usa variables propias
+  (`--g-*`) que solo existen dentro de esa página; los tokens globales y las
+  pantallas no cambian hasta R03. `paleta.test.ts` comprueba el contraste AA en
+  claro y oscuro. La ruta es pública, con `noindex`, y usa datos de ejemplo.
+- 2026-12-21: la guía se ajustó a un estilo profesional (R01b): oscuro en negro,
+  ruta del curso en lugar de camino, meta semanal, relieve mínimo y Casquito solo
+  en bienvenida, vacío y curso terminado. `/diseno` permite comparar cuatro
+  paletas y `paleta.test.ts` las comprueba en claro y oscuro. Falta elegir una
+  (R02).

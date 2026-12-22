@@ -16,13 +16,13 @@ arriba abajo, cuyas dependencias estén `por confirmar` o `hecha`.
 | T07 | Migrar `config`, `types` y `lib/format` | agente | | Web pasa typecheck y lint | hecha |
 | T08 | Migrar `components/app` (AppLink, AppImage y estados) | agente | T05, T07 | Sin imports de TanStack; web pasa typecheck, lint y build | hecha |
 | T09 | Migrar layout del suscriptor y cambiar `/dashboard` por `/app` | agente | T08 | `/app` compila y muestra la navegación | hecha |
-| T10 | Migrar Dashboard, Cursos, Curso y Lección con datos simulados | agente | T09 | Las cuatro rutas compilan; web pasa las cuatro comprobaciones | pendiente |
-| T11 | Migrar Biblioteca, Cuenta y las dos pantallas del Analizador con datos simulados | agente | T09 | Las cuatro rutas compilan; web pasa las cuatro comprobaciones | pendiente |
-| T12 | Migrar landing y páginas legales | agente | T08 | `/`, `/legal/terminos` y `/legal/privacidad` compilan | pendiente |
-| T13 | Migrar layout y pantallas de administración con datos simulados | agente | T08 | Las seis rutas compilan; web pasa las cuatro comprobaciones | pendiente |
+| T10 | Migrar Dashboard, Cursos, Curso y Lección con datos simulados | agente | T09 | Las cuatro rutas compilan; web pasa las cuatro comprobaciones | hecha |
+| T11 | Migrar Biblioteca, Cuenta y las dos pantallas del Analizador con datos simulados | agente | T09 | Las cuatro rutas compilan; web pasa las cuatro comprobaciones | hecha |
+| T12 | Migrar landing y páginas legales | agente | T08 | `/`, `/legal/terminos` y `/legal/privacidad` compilan | hecha |
+| T13 | Migrar layout y pantallas de administración con datos simulados | agente | T08 | Las seis rutas compilan; web pasa las cuatro comprobaciones | hecha |
 | T14 | Actualizar `CLAUDE.md` y ADR 0002 con las decisiones ya tomadas | tú | | Sin contradicciones con el historial | pendiente |
 | T15 | Pantallas de acceso y protección de rutas | agente | T03, T14 | Requiere tu decisión explícita | bloqueada |
-| T16 | Inventariar el repo y proponer la limpieza y la estructura, sin mover ni borrar | agente | T01 | `docs/limpieza.md` lista cada archivo a borrar o mover, con motivo y evidencia de que nada lo usa | pendiente |
+| T16 | Inventariar el repo y proponer la limpieza y la estructura, sin mover ni borrar | agente | T01 | `docs/limpieza.md` lista cada archivo a borrar o mover, con motivo y evidencia de que nada lo usa | hecha |
 | T17 | Aplicar la limpieza aprobada, ordenar la estructura y actualizar el README | agente | T16 | Solo se tocó lo aprobado; no quedan enlaces ni rutas rotas; el README describe lo que hay; pasan las comprobaciones de web, API y base de datos | bloqueada |
 
 ## Notas de T16 y T17
@@ -38,3 +38,31 @@ arriba abajo, cuyas dependencias estén `por confirmar` o `hecha`.
 - El README debe cubrir: qué es el proyecto, estado actual, estructura,
   variables de entorno, cómo correr web, API y base de datos, cómo probar y
   cómo tomar tareas.
+
+## Fase R: rediseño amigable
+
+Estilo profesional para ingenieros con experiencia, al modo de una plataforma de
+cursos para adultos: intuitivo, con poco texto, animaciones sobrias y Casquito
+solo en momentos puntuales. Identidad propia, sin copiar otras marcas. Desde estas
+tareas la referencia visual es `docs/diseno.md`, no la maqueta de Lovable. Se
+modifica `apps/web`; `../simple-gateway-project` no se toca. `Modelo` es el que
+deben usar el integrador, el revisor y el aprobador en esa tarea.
+
+| ID  | Tarea | Responsable | Depende de | Listo cuando | Modelo | Estado |
+| --- | ----- | ----------- | ---------- | ------------ | ------ | ------ |
+| R01 | Guía de diseño: colores, tipografía, botones con relieve, tarjetas, mascota, movimiento, tono y accesibilidad, con una página de muestra en `/diseno` | agente | | `docs/diseno.md` cubre claro y oscuro con contraste AA; `/diseno` compila y muestra cada pieza | opus | hecha |
+| R01b | Ajuste pedido por el cliente: estilo profesional (educación para ingenieros con experiencia), menos texto, animaciones sobrias, oscuro en negro, meta semanal, lecciones abiertas y varias paletas comparables en `/diseno` | agente | R01 | Guía actualizada; `/diseno` permite cambiar de paleta en claro y oscuro; todas cumplen AA | opus | hecha |
+| R02 | Revisar `/diseno` y aprobar o pedir cambios | tú | R01b | Tu visto bueno anotado en `docs/diseno.md` | | hecha |
+| R03 | Aplicar la paleta B y el estilo aprobado a tokens y componentes `ui`, y retirar `/diseno` | agente | R02 | Sin colores fijos en componentes; `/diseno` y sus piezas no existen ni se referencian; la prueba de contraste cubre los tokens reales en claro y oscuro; pasan las cuatro comprobaciones | opus | pendiente |
+| R04 | Rediseñar la navegación del suscriptor (escritorio y móvil) | agente | R03 | Usable a 375, 768 y 1280 px y con teclado | sonnet | pendiente |
+| R05 | Prototipo del inicio y del curso como ruta profesional (temario compacto con lecciones siempre abiertas), con progreso, meta semanal y logros discretos simulados | agente | R04 | `/app` y el curso muestran la ruta y la meta semanal; se ve qué hacer a continuación; datos marcados como de ejemplo | opus | pendiente |
+| R06 | Probar el prototipo y aprobarlo | tú | R05 | Tu visto bueno antes de extenderlo | | pendiente |
+| R07 | Lección y aula: video, recursos, marcar como vista y cierre breve al completar | agente | R06 | Respeta `prefers-reduced-motion`; pasan las cuatro comprobaciones | sonnet | pendiente |
+| R08 | Biblioteca, analizador y cuenta | agente | R06 | Estados de carga, vacío y error con el nuevo estilo | sonnet | pendiente |
+| R09 | Landing y legales | agente | R06 | Sin prometer funciones que no existen | sonnet | pendiente |
+| R10 | Administración esencial: inicio con pocas cifras, lo pendiente y accesos a subir video, cursos, recursos y usuarios | agente | R03 | Cada acción frecuente está a un clic del inicio; más sobrio que el panel del suscriptor | opus | pendiente |
+| R11 | Subir videos de clase (simulado): elegir curso y lección, arrastrar archivo, progreso, estados y publicar | agente | R10 | Flujo completo con éxito, error y cancelación; avisa que no sube nada | sonnet | pendiente |
+| R12 | Cursos, recursos y usuarios del admin con el nuevo estilo | agente | R10 | Las seis rutas de admin usan la guía; pasan las cuatro comprobaciones | sonnet | pendiente |
+| R13 | Revisión final de accesibilidad, móvil y modo oscuro en todas las rutas | agente | R07, R08, R09, R11, R12 | Informe en `docs/revision-diseno.md` y fallos corregidos | opus | pendiente |
+| R14 | Subida real de video a Bunny Stream | agente | R11, T15 | Requiere tu decisión: cuenta de pago, credenciales y endpoints | opus | bloqueada |
+| R15 | Meta semanal y logros con datos reales | agente | R06, T15 | Requiere definir las reglas y las tablas | opus | bloqueada |

@@ -44,3 +44,10 @@ Definir la gestión y entrega de materiales complementarios del portal.
 ## Registro de avances
 
 - 2026-10-03: se creó la estructura vacía del módulo.
+- 2026-12-21: las pantallas de inicio, curso y lección listan recursos de
+  ejemplo (`features/resources/mock.ts`); la descarga es simulada y no usa
+  Storage.
+- 2026-12-21: se migró `/app/biblioteca` (`features/resources/components`), con
+  búsqueda por título y filtro por tipo en el cliente sobre los datos de
+  ejemplo. La descarga sigue simulada. No se migró `RoleGate`: la pantalla no
+  está protegida ni comprueba membresía.
