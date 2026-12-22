@@ -41,8 +41,9 @@ arriba abajo, cuyas dependencias estén `por confirmar` o `hecha`.
 
 ## Fase R: rediseño amigable
 
-Estilo lúdico inspirado en apps de aprendizaje como Duolingo, con identidad
-propia: sin copiar su marca, mascota, ilustraciones ni textos. Desde estas
+Estilo profesional para ingenieros con experiencia, al modo de una plataforma de
+cursos para adultos: intuitivo, con poco texto, animaciones sobrias y Casquito
+solo en momentos puntuales. Identidad propia, sin copiar otras marcas. Desde estas
 tareas la referencia visual es `docs/diseno.md`, no la maqueta de Lovable. Se
 modifica `apps/web`; `../simple-gateway-project` no se toca. `Modelo` es el que
 deben usar el integrador, el revisor y el aprobador en esa tarea.
@@ -50,12 +51,13 @@ deben usar el integrador, el revisor y el aprobador en esa tarea.
 | ID  | Tarea | Responsable | Depende de | Listo cuando | Modelo | Estado |
 | --- | ----- | ----------- | ---------- | ------------ | ------ | ------ |
 | R01 | Guía de diseño: colores, tipografía, botones con relieve, tarjetas, mascota, movimiento, tono y accesibilidad, con una página de muestra en `/diseno` | agente | | `docs/diseno.md` cubre claro y oscuro con contraste AA; `/diseno` compila y muestra cada pieza | opus | hecha |
-| R02 | Revisar `/diseno` y aprobar o pedir cambios | tú | R01 | Tu visto bueno anotado en `docs/diseno.md` | | pendiente |
-| R03 | Aplicar la guía a tokens y componentes `ui` | agente | R02 | Sin colores fijos en componentes; `/diseno` usa los componentes reales; pasan las cuatro comprobaciones | opus | pendiente |
+| R01b | Ajuste pedido por el cliente: estilo profesional (educación para ingenieros con experiencia), menos texto, animaciones sobrias, oscuro en negro, meta semanal, lecciones abiertas y varias paletas comparables en `/diseno` | agente | R01 | Guía actualizada; `/diseno` permite cambiar de paleta en claro y oscuro; todas cumplen AA | opus | hecha |
+| R02 | Revisar `/diseno` y aprobar o pedir cambios | tú | R01b | Tu visto bueno anotado en `docs/diseno.md` | | hecha |
+| R03 | Aplicar la paleta B y el estilo aprobado a tokens y componentes `ui`, y retirar `/diseno` | agente | R02 | Sin colores fijos en componentes; `/diseno` y sus piezas no existen ni se referencian; la prueba de contraste cubre los tokens reales en claro y oscuro; pasan las cuatro comprobaciones | opus | pendiente |
 | R04 | Rediseñar la navegación del suscriptor (escritorio y móvil) | agente | R03 | Usable a 375, 768 y 1280 px y con teclado | sonnet | pendiente |
-| R05 | Prototipo del inicio y del curso como camino de lecciones, con progreso, racha y logros simulados | agente | R04 | `/app` y el curso muestran el camino; se ve qué hacer a continuación; datos marcados como de ejemplo | opus | pendiente |
+| R05 | Prototipo del inicio y del curso como ruta profesional (temario compacto con lecciones siempre abiertas), con progreso, meta semanal y logros discretos simulados | agente | R04 | `/app` y el curso muestran la ruta y la meta semanal; se ve qué hacer a continuación; datos marcados como de ejemplo | opus | pendiente |
 | R06 | Probar el prototipo y aprobarlo | tú | R05 | Tu visto bueno antes de extenderlo | | pendiente |
-| R07 | Lección y aula: video, recursos, marcar como vista y celebración al completar | agente | R06 | Respeta `prefers-reduced-motion`; pasan las cuatro comprobaciones | sonnet | pendiente |
+| R07 | Lección y aula: video, recursos, marcar como vista y cierre breve al completar | agente | R06 | Respeta `prefers-reduced-motion`; pasan las cuatro comprobaciones | sonnet | pendiente |
 | R08 | Biblioteca, analizador y cuenta | agente | R06 | Estados de carga, vacío y error con el nuevo estilo | sonnet | pendiente |
 | R09 | Landing y legales | agente | R06 | Sin prometer funciones que no existen | sonnet | pendiente |
 | R10 | Administración esencial: inicio con pocas cifras, lo pendiente y accesos a subir video, cursos, recursos y usuarios | agente | R03 | Cada acción frecuente está a un clic del inicio; más sobrio que el panel del suscriptor | opus | pendiente |
@@ -63,4 +65,4 @@ deben usar el integrador, el revisor y el aprobador en esa tarea.
 | R12 | Cursos, recursos y usuarios del admin con el nuevo estilo | agente | R10 | Las seis rutas de admin usan la guía; pasan las cuatro comprobaciones | sonnet | pendiente |
 | R13 | Revisión final de accesibilidad, móvil y modo oscuro en todas las rutas | agente | R07, R08, R09, R11, R12 | Informe en `docs/revision-diseno.md` y fallos corregidos | opus | pendiente |
 | R14 | Subida real de video a Bunny Stream | agente | R11, T15 | Requiere tu decisión: cuenta de pago, credenciales y endpoints | opus | bloqueada |
-| R15 | Racha, puntos y logros con datos reales | agente | R06, T15 | Requiere definir las reglas y las tablas | opus | bloqueada |
+| R15 | Meta semanal y logros con datos reales | agente | R06, T15 | Requiere definir las reglas y las tablas | opus | bloqueada |

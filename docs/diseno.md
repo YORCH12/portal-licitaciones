@@ -1,219 +1,267 @@
 # Guía de diseño
 
-Estado: propuesta de R01, pendiente de aprobación (R02). Muestra en `/diseno`.
-Hasta R03 solo se aplica en esa página: los tokens de `globals.css` y las
-pantallas actuales no han cambiado.
+Estado: propuesta de R01 ajustada en R01b, pendiente de aprobación (R02).
+Muestra en `/diseno`. Hasta R03 solo se aplica en esa página: los tokens de
+`globals.css` y las pantallas actuales no han cambiado.
+
+## Decisiones del usuario (21 dic 2026)
+
+Tras ver la primera muestra. No son el visto bueno final.
+
+- Le gustan los colores y el avance como flexómetro.
+- El modo oscuro es negro de verdad, con superficies neutras, no azul marino.
+- Meta semanal, no racha diaria.
+- Lecciones siempre abiertas.
+- Casquito se queda como mascota, con los ajustes que pidió el cliente:
+  divertido pero formal, como una plataforma de cursos para adultos. El público
+  son ingenieros y profesionales con experiencia. Interfaz intuitiva, poco texto,
+  con animaciones, mascota presente sin abusar y nada infantil.
+- Quiere comparar otras paletas antes de elegir.
+
+Outfit no se discutió: se mantiene.
 
 ## Idea
 
-Aprender licitaciones con la claridad de un juego: siempre se ve qué sigue,
-cuánto llevas y qué lograste. El público es profesional: lo lúdico está en las
-formas, el movimiento y la mascota; el texto se mantiene serio y cercano.
+Una plataforma de formación profesional: se ve qué sigue, cuánto llevas y nada
+más. La personalidad está en detalles de obra, no en la decoración:
 
-La identidad sale de la obra y de Casquito, no de otra app:
-
-- **Trazo de plano:** el camino de lecciones une losas con líneas que doblan en
-  ángulo recto.
 - **Flexómetro:** la barra de avance es una cinta de medir.
-- **Tuerca:** los logros son hexágonos.
-- **Casco:** marca los días de estudio y da el color principal.
+- **Línea de plano:** une las lecciones del temario.
+- **Tuerca:** la medalla de los logros, en tamaño pequeño.
+- **Casquito:** aparece en momentos puntuales.
 
-No se usan marca, mascota, ilustraciones, sonidos ni textos de Duolingo, ni sus
-señas más reconocibles: verde como color principal, llama para la racha, vidas,
-botones en mayúsculas.
+No se copian marca, colores distintivos, ilustraciones ni textos de otras
+plataformas.
 
 ## Color
 
-Cada familia tiene un solo trabajo. En la muestra los tokens llevan el prefijo
-`--g-`; la fuente es `paleta.ts` en
+Cuatro paletas por comparar en `/diseno`, con el selector fijo de arriba:
+
+| Paleta            | Principal      | Acento             | Carácter                                                                   |
+| ----------------- | -------------- | ------------------ | -------------------------------------------------------------------------- |
+| A Casco y overol  | Amarillo       | Azul en enlaces    | La actual; la más cercana a Casquito y la más llamativa                    |
+| B Ingeniería      | Azul profundo  | Ámbar en el avance | Sobria y familiar; el botón y el avance no compiten                        |
+| C Cobre y pizarra | Cobre          | Pizarra en enlaces | Cálida y distinta; botón y avance comparten color y el error pasa a carmín |
+| D Topográfico     | Verde petróleo | Ámbar en el avance | Serena; el éxito pasa a verde hoja para no confundirse con el principal    |
+
+Los tokens llevan el prefijo `--g-` en la muestra. La fuente es `paleta.ts` en
 `apps/web/src/features/platform/components/diseno`.
 
-| Token          | Claro     | Oscuro    | Uso                                     |
-| -------------- | --------- | --------- | --------------------------------------- |
-| `fondo`        | `#f2f7fd` | `#0e1829` | Fondo de página                         |
-| `superficie`   | `#ffffff` | `#17253c` | Tarjetas y campos                       |
-| `hundido`      | `#e4edf8` | `#22344f` | Pistas, deshabilitados, carga           |
-| `tinta`        | `#14233b` | `#ecf3fb` | Texto y contorno de foco                |
-| `tinta-suave`  | `#4a5d78` | `#abbdd6` | Texto secundario                        |
-| `linea`        | `#d3dfed` | `#2d4162` | Separadores y borde de tarjeta plana    |
-| `linea-fuerte` | `#6f84a1` | `#7a91b3` | Borde y canto de controles              |
-| `cielo`        | `#cbe4fb` | `#34618f` | Fondo de Casquito y cabeceras           |
-| `casco`        | `#ffc42e` | `#ffc42e` | Botón principal, lección actual, avance |
-| `casco-canto`  | `#a97000` | `#a87200` | Canto del amarillo                      |
-| `casco-suave`  | `#fff0c4` | `#463a1c` | Avisos y borradores                     |
-| `sobre-casco`  | `#14233b` | `#14233b` | Texto sobre amarillo                    |
-| `overol`       | `#1d5fb8` | `#86bdff` | Enlaces, selección, información         |
-| `overol-canto` | `#133f7c` | `#4a7fbe` | Canto del azul                          |
-| `overol-suave` | `#dfecfb` | `#1f3a5e` | Selección y avisos informativos         |
-| `sobre-overol` | `#ffffff` | `#0e1829` | Texto sobre azul                        |
-| `visto`        | `#1a7a4c` | `#5bd097` | Terminado o publicado                   |
-| `visto-canto`  | `#0f5232` | `#2f8a5d` | Canto del verde                         |
-| `visto-suave`  | `#dcf3e6` | `#173f33` | Confirmaciones                          |
-| `sobre-visto`  | `#ffffff` | `#0e1829` | Texto sobre verde                       |
-| `teja`         | `#bd3a26` | `#ff9583` | Errores y borrar                        |
-| `teja-canto`   | `#822413` | `#bb5443` | Canto del rojo                          |
-| `teja-suave`   | `#fce5e0` | `#4a2529` | Fondo de errores                        |
-| `sobre-teja`   | `#ffffff` | `#0e1829` | Texto sobre rojo                        |
+### Modo claro
+
+| Token             | Uso                                   | A         | B         | C         | D         |
+| ----------------- | ------------------------------------- | --------- | --------- | --------- | --------- |
+| `fondo`           | Página                                | `#f2f7fd` | `#f5f7fb` | `#f5f7f9` | `#f4f8f7` |
+| `superficie`      | Tarjetas y campos                     | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
+| `hundido`         | Pistas, elegido, deshabilitado, carga | `#e4edf8` | `#e6ebf4` | `#e7ebf0` | `#e3ecea` |
+| `realce`          | Fondo de Casquito                     | `#cbe4fb` | `#d6e2fb` | `#d9e0e9` | `#cfe6e2` |
+| `tinta`           | Texto, gancho y foco                  | `#14233b` | `#111c33` | `#1b2533` | `#12302d` |
+| `tinta-suave`     | Texto secundario                      | `#4a5d78` | `#4b5872` | `#4d5a6b` | `#47605d` |
+| `linea`           | Separadores                           | `#d3dfed` | `#d5dce9` | `#d7dde5` | `#d0dedb` |
+| `linea-fuerte`    | Borde de controles                    | `#6f84a1` | `#72809a` | `#748194` | `#6d8682` |
+| `principal`       | Botón principal, lección actual       | `#ffc42e` | `#1d4ed8` | `#b4541f` | `#0f766e` |
+| `principal-canto` | Borde del botón principal             | `#a97000` | `#163ba6` | `#853b12` | `#0a544e` |
+| `sobre-principal` | Texto sobre principal                 | `#14233b` | `#ffffff` | `#ffffff` | `#ffffff` |
+| `enlace`          | Enlaces y marca de lo elegido         | `#1d5fb8` | `#1d4ed8` | `#334155` | `#0f766e` |
+| `enlace-suave`    | Fondo de información                  | `#dfecfb` | `#e3ebfd` | `#e3e8ef` | `#dcf0ed` |
+| `cinta`           | Flexómetro y logros                   | `#ffc42e` | `#f5a623` | `#b4541f` | `#eab308` |
+| `sobre-cinta`     | Marcas de la cinta                    | `#14233b` | `#111c33` | `#ffffff` | `#12302d` |
+| `aviso-suave`     | Fondo de avisos                       | `#fff0c4` | `#fdeccd` | `#fbe8dc` | `#fbf0c5` |
+| `exito`           | Terminado o publicado                 | `#1a7a4c` | `#1a7a4c` | `#1a7a4c` | `#4a7a10` |
+| `exito-suave`     | Fondo de confirmación                 | `#dcf3e6` | `#dcf3e6` | `#dcf3e6` | `#e9f4d7` |
+| `sobre-exito`     | Sobre éxito                           | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
+| `error`           | Errores y borrar                      | `#bd3a26` | `#bd3a26` | `#b3123f` | `#bd3a26` |
+| `error-canto`     | Borde del botón de borrar             | `#822413` | `#822413` | `#7d0a2a` | `#822413` |
+| `error-suave`     | Fondo de error                        | `#fce5e0` | `#fce5e0` | `#fce4ea` | `#fce5e0` |
+| `sobre-error`     | Sobre error                           | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
+
+### Modo oscuro
+
+Negro con grises neutros, iguales en las cuatro paletas:
+
+`fondo` `#000000`, `superficie` `#111111`, `hundido` `#222222`, `realce` `#3d3d3d`, `tinta` `#f5f5f5`, `tinta-suave` `#b5b5b5`, `linea` `#2e2e2e`, `linea-fuerte` `#7d7d7d`.
+
+| Token             | A         | B         | C         | D         |
+| ----------------- | --------- | --------- | --------- | --------- |
+| `principal`       | `#ffc42e` | `#3568ee` | `#e8935f` | `#35bdaf` |
+| `principal-canto` | `#ffc42e` | `#5f8bff` | `#e8935f` | `#35bdaf` |
+| `sobre-principal` | `#1a1300` | `#ffffff` | `#1f0d03` | `#001a17` |
+| `enlace`          | `#86bdff` | `#8fb1ff` | `#b4c3d8` | `#5fd4c7` |
+| `enlace-suave`    | `#14263d` | `#15213f` | `#232a34` | `#0d2b28` |
+| `cinta`           | `#ffc42e` | `#f5a623` | `#e8935f` | `#eab308` |
+| `sobre-cinta`     | `#1a1300` | `#1a1000` | `#1f0d03` | `#1a1300` |
+| `aviso-suave`     | `#332700` | `#352405` | `#371c0c` | `#322700` |
+| `exito`           | `#5bd097` | `#5bd097` | `#5bd097` | `#9bd455` |
+| `exito-suave`     | `#0f2e20` | `#0f2e20` | `#0f2e20` | `#1f2e0c` |
+| `sobre-exito`     | `#000000` | `#000000` | `#000000` | `#000000` |
+| `error`           | `#ff9583` | `#ff9583` | `#ff86a5` | `#ff9583` |
+| `error-canto`     | `#ff9583` | `#ff9583` | `#ff86a5` | `#ff9583` |
+| `error-suave`     | `#3d1a14` | `#3d1a14` | `#3d1320` | `#3d1a14` |
+| `sobre-error`     | `#000000` | `#000000` | `#000000` | `#000000` |
 
 Reglas:
 
-- Un solo botón amarillo por pantalla: lo siguiente que conviene hacer.
-- El verde es solo para lo terminado o publicado. No es decoración.
-- El amarillo no se usa para texto ni como única señal sobre fondos claros: le
-  falta contraste. Va con texto `sobre-casco`, canto o gancho oscuro.
+- Un solo botón principal por pantalla: lo siguiente que conviene hacer.
+- El color de éxito es solo para lo terminado o publicado.
 - El color nunca es la única señal: lo acompañan icono o texto.
+- En oscuro, el color se reserva para acciones, avance y estados. Lo elegido usa
+  gris `hundido` con una marca de color `enlace`.
 
 ### Contraste (WCAG 2.1 AA)
 
-Mínimo 4.5 para texto y 3 para iconos, bordes de control y foco. Cifras
-redondeadas hacia abajo. `paleta.test.ts` falla si un par baja del mínimo.
+Mínimo 4.5 para texto y 3 para iconos, bordes de control y foco. Cada celda es
+claro / oscuro, redondeado hacia abajo. `paleta.test.ts` falla si un par baja del
+mínimo, si éxito o error se parecen demasiado al color de marca o si el fondo
+oscuro deja de ser negro neutro.
 
-| Uso                                 | Colores                            | Claro | Oscuro | Mínimo |
-| ----------------------------------- | ---------------------------------- | ----: | -----: | -----: |
-| Texto sobre el fondo                | `tinta` sobre `fondo`              |  14.6 |   15.8 |    4.5 |
-| Texto en tarjeta                    | `tinta` sobre `superficie`         |  15.7 |   13.7 |    4.5 |
-| Texto en zona hundida               | `tinta` sobre `hundido`            |  13.3 |   11.2 |    4.5 |
-| Texto sobre cielo                   | `tinta` sobre `cielo`              |  12.0 |    5.7 |    4.5 |
-| Texto secundario sobre el fondo     | `tinta-suave` sobre `fondo`        |   6.2 |    9.2 |    4.5 |
-| Texto secundario en tarjeta         | `tinta-suave` sobre `superficie`   |   6.7 |    8.0 |    4.5 |
-| Texto secundario en zona hundida    | `tinta-suave` sobre `hundido`      |   5.6 |    6.5 |    4.5 |
-| Botón principal                     | `sobre-casco` sobre `casco`        |   9.8 |    9.8 |    4.5 |
-| Botón azul                          | `sobre-overol` sobre `overol`      |   6.2 |    9.0 |    4.5 |
-| Botón verde                         | `sobre-visto` sobre `visto`        |   5.3 |    9.2 |    4.5 |
-| Botón de borrar                     | `sobre-teja` sobre `teja`          |   5.5 |    8.3 |    4.5 |
-| Enlace sobre el fondo               | `overol` sobre `fondo`             |   5.7 |    9.0 |    4.5 |
-| Enlace en tarjeta                   | `overol` sobre `superficie`        |   6.2 |    7.8 |    4.5 |
-| Mensaje de error en tarjeta         | `teja` sobre `superficie`          |   5.5 |    7.2 |    4.5 |
-| Estado terminado en tarjeta         | `visto` sobre `superficie`         |   5.3 |    7.9 |    4.5 |
-| Texto secundario en tarjeta elegida | `tinta-suave` sobre `overol-suave` |   5.6 |    6.0 |    4.5 |
-| Aviso                               | `tinta` sobre `casco-suave`        |  13.8 |    9.9 |    4.5 |
-| Información                         | `tinta` sobre `overol-suave`       |  13.1 |   10.2 |    4.5 |
-| Confirmación                        | `tinta` sobre `visto-suave`        |  13.5 |   10.4 |    4.5 |
-| Error                               | `tinta` sobre `teja-suave`         |  13.0 |   11.8 |    4.5 |
-| Icono de información                | `overol` sobre `overol-suave`      |   5.1 |    5.8 |      3 |
-| Icono de confirmación               | `visto` sobre `visto-suave`        |   4.5 |    6.0 |      3 |
-| Icono de error                      | `teja` sobre `teja-suave`          |   4.5 |    6.2 |      3 |
-| Borde de control en tarjeta         | `linea-fuerte` sobre `superficie`  |   3.8 |    4.7 |      3 |
-| Borde de control sobre el fondo     | `linea-fuerte` sobre `fondo`       |   3.5 |    5.5 |      3 |
-| Canto amarillo en tarjeta           | `casco-canto` sobre `superficie`   |   4.1 |    3.7 |      3 |
-| Contorno de foco sobre el fondo     | `tinta` sobre `fondo`              |  14.6 |   15.8 |      3 |
+| Uso                              | Mínimo |           A |           B |           C |           D |
+| -------------------------------- | -----: | ----------: | ----------: | ----------: | ----------: |
+| Texto sobre el fondo             |    4.5 | 14.6 / 19.2 | 15.8 / 19.2 | 14.3 / 19.2 | 13.1 / 19.2 |
+| Texto en tarjeta                 |    4.5 | 15.7 / 17.3 | 16.9 / 17.3 | 15.4 / 17.3 | 14.1 / 17.3 |
+| Texto en zona hundida            |    4.5 | 13.3 / 14.5 | 14.1 / 14.5 | 12.9 / 14.5 | 11.7 / 14.5 |
+| Texto sobre realce               |    4.5 |  12.0 / 9.9 |  13.0 / 9.9 |  11.6 / 9.9 |  10.8 / 9.9 |
+| Texto secundario sobre el fondo  |    4.5 |  6.2 / 10.2 |  6.6 / 10.2 |  6.5 / 10.2 |  6.3 / 10.2 |
+| Texto secundario en tarjeta      |    4.5 |   6.7 / 9.2 |   7.1 / 9.2 |   7.0 / 9.2 |   6.7 / 9.2 |
+| Texto secundario en zona hundida |    4.5 |   5.6 / 7.7 |   5.9 / 7.7 |   5.8 / 7.7 |   5.6 / 7.7 |
+| Botón principal                  |    4.5 |  9.8 / 11.5 |   6.7 / 4.8 |   4.9 / 7.8 |   5.4 / 7.8 |
+| Botón de borrar                  |    4.5 |   5.5 / 9.8 |   5.5 / 9.8 |   6.8 / 9.2 |   5.5 / 9.8 |
+| Enlace sobre el fondo            |    4.5 |  5.7 / 10.7 |   6.2 / 9.9 |  9.6 / 11.7 |  5.1 / 11.7 |
+| Enlace en tarjeta                |    4.5 |   6.2 / 9.6 |   6.7 / 8.9 | 10.3 / 10.5 |  5.4 / 10.5 |
+| Enlace en zona hundida           |    4.5 |   5.2 / 8.1 |   5.6 / 7.5 |   8.6 / 8.8 |   4.5 / 8.8 |
+| Error en tarjeta                 |    4.5 |   5.5 / 8.8 |   5.5 / 8.8 |   6.8 / 8.2 |   5.5 / 8.8 |
+| Terminado en tarjeta             |    4.5 |   5.3 / 9.8 |   5.3 / 9.8 |   5.3 / 9.8 |  5.1 / 10.7 |
+| Aviso                            |    4.5 | 13.8 / 13.4 | 14.5 / 13.7 | 13.0 / 14.4 | 12.3 / 13.5 |
+| Información                      |    4.5 | 13.1 / 14.0 | 14.1 / 14.5 | 12.5 / 13.2 | 11.9 / 13.8 |
+| Confirmación                     |    4.5 | 13.5 / 13.4 | 14.5 / 13.4 | 13.2 / 13.4 | 12.3 / 13.2 |
+| Mensaje de error                 |    4.5 | 13.0 / 14.2 | 14.0 / 14.2 | 12.8 / 14.6 | 11.7 / 14.2 |
+| Icono de información             |      3 |   5.1 / 7.8 |   5.6 / 7.4 |   8.4 / 8.0 |   4.6 / 8.4 |
+| Icono de confirmación            |      3 |   4.5 / 7.6 |   4.5 / 7.6 |   4.5 / 7.6 |   4.5 / 8.2 |
+| Icono de error                   |      3 |   4.5 / 7.2 |   4.5 / 7.2 |   5.6 / 7.0 |   4.5 / 7.2 |
+| Palomita de lección vista        |      3 |  5.3 / 10.9 |  5.3 / 10.9 |  5.3 / 10.9 |  5.1 / 11.9 |
+| Borde de control en tarjeta      |      3 |   3.8 / 4.5 |   3.9 / 4.5 |   3.9 / 4.5 |   3.9 / 4.5 |
+| Borde de control sobre el fondo  |      3 |   3.5 / 5.1 |   3.7 / 5.1 |   3.6 / 5.1 |   3.6 / 5.1 |
+| Borde del botón principal        |      3 |  4.1 / 11.8 |   9.5 / 5.9 |   7.9 / 7.8 |   8.7 / 8.1 |
+| Marcas de la cinta               |      3 |  9.8 / 11.5 |   8.3 / 9.2 |   4.9 / 7.8 |   7.3 / 9.6 |
+| Gancho sobre la pista            |      3 | 13.3 / 14.5 | 14.1 / 14.5 | 12.9 / 14.5 | 11.7 / 14.5 |
+| Marca de lo elegido              |      3 |   5.2 / 8.1 |   5.6 / 7.5 |   8.6 / 8.8 |   4.5 / 8.8 |
+| Contorno de foco                 |      3 | 14.6 / 19.2 | 15.8 / 19.2 | 14.3 / 19.2 | 13.1 / 19.2 |
 
-`linea` es decorativa y no llega a 3: no debe ser el único borde de un control.
+`linea` es decorativa: no debe ser el único borde de un control.
 
 ## Letra
 
 Outfit, ya instalada, sin fuentes nuevas.
 
-| Uso               | Tamaño                 | Peso      |
-| ----------------- | ---------------------- | --------- |
-| Titular           | 32 a 48 px             | 800       |
-| Título de sección | 24 a 30 px             | 800       |
-| Título de tarjeta | 19 px                  | 700       |
-| Texto             | 16 px, interlínea 1.55 | 400       |
-| Botón             | 16 px                  | 700       |
-| Dato menor        | 14 px                  | 400 a 600 |
+| Uso               | Tamaño                | Peso      |
+| ----------------- | --------------------- | --------- |
+| Titular           | 28 a 40 px            | 700       |
+| Título de sección | 22 a 26 px            | 700       |
+| Título de tarjeta | 18 px                 | 600       |
+| Texto             | 16 px, interlínea 1.5 | 400       |
+| Botón             | 16 px                 | 600       |
+| Dato menor        | 14 px                 | 400 a 600 |
 
 Nada por debajo de 14 px. Líneas de hasta unos 62 caracteres. Mayúscula solo al
 inicio. Cifras del mismo ancho en avances, tablas y precios.
 
 ## Forma y espacio
 
-- Radios: control 14 px, tarjeta 20 px, losa 22 px.
-- Espacios en múltiplos de 4 px; 20 px dentro de tarjetas y 80 px entre
+- Radios: control 8 px, tarjeta 12 px, marcas pequeñas 6 px.
+- Bordes de 1 px. Sin sombras difusas.
+- Espacios en múltiplos de 4 px; 20 px dentro de tarjetas y 64 px entre
   secciones.
-- **El relieve significa "se puede presionar".** Lo que solo informa es plano.
-  La excepción son las tuercas de los logros, que son un dibujo.
 
 ## Botones
 
-Canto sólido de 4 px, sin difuminar. Al presionar, el botón baja 4 px y el canto
-desaparece; el tamaño no cambia. Altura mínima de 48 px, 44 px en administración.
+Casi planos: borde de 1 px y 1 px más abajo. Al presionar bajan 1 px. Altura
+mínima de 44 px.
 
-| Variante              | Cuándo                                                           |
-| --------------------- | ---------------------------------------------------------------- |
-| Principal (amarillo)  | La acción que sigue, una por pantalla                            |
-| Secundario (contorno) | Alternativas                                                     |
-| Azul                  | Acción destacada fuera del avance del curso, como analizar bases |
-| Verde                 | Seguir después de terminar algo                                  |
-| Borrar (rojo)         | Acciones que eliminan, siempre con confirmación                  |
-| Texto                 | Descartar o posponer                                             |
+| Variante   | Cuándo                                          |
+| ---------- | ----------------------------------------------- |
+| Principal  | La acción que sigue, una por pantalla           |
+| Secundario | Alternativas                                    |
+| Borrar     | Acciones que eliminan, siempre con confirmación |
+| Texto      | Descartar o posponer                            |
 
 Estados: reposo, cursor encima, presionado, foco, guardando (`aria-busy`, con
-texto que diga qué pasa) y no disponible (plano, con texto legible).
+texto que diga qué pasa) y no disponible.
 
 ## Tarjetas
 
-- Informativa: plana, borde de 2 px `linea`.
-- Que se elige: con canto; elegida en azul, con icono y `aria-pressed`.
-- Vacía: borde discontinuo, Casquito pensando, una frase y una acción.
+- **Curso:** imagen 16:9, título y flexómetro. Sin empezar, muestra cuántas
+  lecciones tiene. Toda la tarjeta es un enlace y el borde se marca con el cursor.
+- **Informativa:** plana, borde `linea`.
+- **Vacía:** borde discontinuo, Casquito, una frase y una acción.
 
 ## Avance
 
-- **Camino:** losa verde con palomita (vista), amarilla (sigue aquí), blanca con
-  número (por ver) y bandera al final. El trazo es continuo en lo recorrido y
-  punteado en lo que falta. El orden es una sugerencia: no se cierran lecciones.
-- **Flexómetro:** siempre con el texto "2 de 4 lecciones". El gancho oscuro marca
-  el punto exacto.
-- **Constancia:** meta semanal, no diaria. Fallar un día no se castiga.
-- **Logros:** dicen cómo se ganan, también antes de ganarlos.
+- **Ruta del curso:** temario compacto en filas de 56 px o más, con estado, título
+  y duración. Palomita si está vista, color principal en la que sigue y número en
+  las demás. La línea es continua en lo visto y punteada en lo que falta. Todas se
+  pueden abrir y marcar en cualquier orden.
+- **Flexómetro:** siempre con el texto "2 de 4 lecciones". El gancho usa `tinta`,
+  oscuro en modo claro y blanco en modo oscuro, y una línea lo separa de la cinta.
+- **Meta semanal:** 2, 3 o 5 días, a elección. No hay racha y fallar un día no se
+  señala.
+- **Logros:** lista corta con medalla pequeña, sin puntos ni niveles.
 
-Las reglas de racha y logros son de ejemplo; se definen en R15.
+Las metas y los logros son de ejemplo; sus reglas se definen en R15.
 
 ## Casquito
 
-| Pose    | Archivo      | Cuándo                           |
-| ------- | ------------ | -------------------------------- |
-| Saluda  | `wave.webp`  | Inicio y primera visita          |
-| Lee     | `read.webp`  | Consejos y lecciones             |
-| Piensa  | `think.webp` | Vacíos, errores y esperas largas |
-| Festeja | `cheer.webp` | Lección o curso terminado        |
+| Momento         | Pose         | Tamaño |
+| --------------- | ------------ | ------ |
+| Bienvenida      | `wave.webp`  | 160 px |
+| Vacío           | `think.webp` | 96 px  |
+| Curso terminado | `cheer.webp` | 96 px  |
 
-Una vez por pantalla, sobre fondo `cielo` para que el overol se distinga en modo
-oscuro. `alt` vacío si el texto contiguo ya dice lo mismo. No se deforma ni se
-recolorea. No aparece en pagos, textos legales ni acciones que borran. La página
-`/diseno` lo repite solo porque es un catálogo.
+Fuera de esos momentos no aparece: ni en el temario, ni dando consejos, ni en
+administración, pagos, textos legales o acciones que borran. `read.webp` queda
+sin uso previsto. Una vez por pantalla, sobre fondo `realce` para que el overol
+se distinga en negro. `alt` vacío si el texto contiguo ya dice lo mismo. No se
+deforma ni se recolorea.
 
 ## Movimiento
 
-| Ritmo  | Duración | Uso                                    |
-| ------ | -------- | -------------------------------------- |
-| Rápido | 120 ms   | Presionar, pasar el cursor             |
-| Normal | 240 ms   | Abrir un panel, asentar la losa actual |
-| Fiesta | 600 ms   | Extender la cinta, salto de Casquito   |
+| Ritmo  | Duración | Uso                                                     |
+| ------ | -------- | ------------------------------------------------------- |
+| Rápido | 120 ms   | Presionar, pasar el cursor                              |
+| Normal | 240 ms   | Palomita al marcar, cambio de lo elegido                |
+| Cierre | 500 ms   | Extender la cinta, entrada de Casquito, curso terminado |
 
-El confeti dura 900 ms y sale una vez, al terminar un curso. Solo la carga se
-repite. Con `prefers-reduced-motion` no hay saltos, giros ni confeti: queda el
-mensaje. Sin sonido.
+La celebración es eso: la cinta se completa, el panel entra y dice "Curso
+terminado". Sin confeti, saltos ni sonido. Solo la carga se repite. Con
+`prefers-reduced-motion` no hay animaciones: queda el resultado.
 
 ## Tono
 
-De tú, como un colega con experiencia: claro, breve y sin regaños.
+De tú, como un colega con experiencia. Primero el dato o la acción; si una frase
+no ayuda a decidir, se quita.
 
 | Así                                                        | Así no                                |
 | ---------------------------------------------------------- | ------------------------------------- |
 | Retomar lección 3                                          | Continuar                             |
 | No pudimos abrir el PDF. Prueba con uno de menos de 20 MB. | Error 413                             |
-| Esta semana llevas 2 de 3 días.                            | ¡Vas a perder tu racha!               |
-| Terminaste el curso                                        | ¡¡Eres un crack de las licitaciones!! |
-| Aquí verás los cursos que empieces.                        | No hay datos                          |
+| 2 de 3 días                                                | ¡Vas a perder tu racha!               |
+| Curso terminado                                            | ¡¡Eres un crack de las licitaciones!! |
+| Aún no empiezas un curso.                                  | No hay datos                          |
 
-Los botones dicen qué pasa al presionarlos. Los errores dicen qué falló y qué
-hacer. No se prometen resultados ni funciones que no existen.
+Los errores dicen qué falló y qué hacer. No se prometen resultados ni funciones
+que no existen.
 
 ## Administración
 
-Mismos colores y letra, sin juego:
+Misma base, más densa:
 
-- Radio de 10 px, bordes de 1 px y canto de 2 px.
-- Sin camino, racha, logros, confeti ni Casquito.
+- Sin ruta, meta, logros ni Casquito.
 - El inicio muestra tres cifras como máximo, lo que está por resolver y accesos a
   subir video, cursos, recursos y usuarios.
 - Cada pendiente trae su acción al lado.
 
 ## Accesibilidad
 
-- Zonas táctiles de 44 px o más.
-- Foco visible: contorno de 3 px `tinta`, separado 3 px.
+- Zonas táctiles de 44 px o más, incluidos los enlaces del índice.
+- Foco visible: contorno de 3 px `tinta`.
 - Si al presionar un botón este desaparece, el foco pasa al título nuevo.
 - El avance usa `progressbar` con texto y los cambios se anuncian con
   `role="status"`.
@@ -223,13 +271,15 @@ Mismos colores y letra, sin juego:
 
 Pendiente. Decisiones por tomar:
 
-1. ¿Te convence la dirección: colores, camino, flexómetro y tuercas?
-2. ¿Meta semanal, como se propone, o racha diaria?
-3. ¿Lecciones siempre abiertas, como se propone, o en orden obligatorio?
-4. ¿Outfit, como se propone, o una fuente más redonda? Lo segundo añade una
-   fuente al proyecto.
-5. ¿Casquito se queda como mascota y nombre definitivos? Hoy son provisionales.
-6. ¿`/diseno` sigue publicada o se retira antes de producción? Hoy es pública,
+1. ¿Qué paleta: A, B, C o D?
+2. ¿Te convence el estilo ajustado: ruta del curso, tarjetas, botones, cierre y
+   presencia de Casquito?
+3. ¿`/diseno` sigue publicada o se retira antes de producción? Hoy es pública,
    pero pide a los buscadores no indexarla.
 
 Visto bueno: _sin anotar_
+
+## Aprobación (2026-12-21)
+
+El usuario confirmó que el cliente aprueba la paleta **B, Ingeniería**, con este
+estilo, y pidió retirar `/diseno`.

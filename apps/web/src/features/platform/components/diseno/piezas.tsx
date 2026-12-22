@@ -9,8 +9,6 @@ import {
   XCircle,
 } from "@phosphor-icons/react/dist/ssr";
 
-import { Mascot, type MascotPose } from "@/components/app/Mascot";
-import { brand } from "@/config/brand";
 import { cn } from "@/lib/utils";
 
 import s from "./diseno.module.css";
@@ -18,8 +16,6 @@ import s from "./diseno.module.css";
 const variantes = {
   principal: s.principal,
   secundario: s.secundario,
-  azul: s.azul,
-  verde: s.verde,
   borrar: s.borrar,
   texto: s.textoSolo,
 } as const;
@@ -54,7 +50,7 @@ export function Seccion({
 }: {
   id: string;
   titulo: string;
-  intro: ReactNode;
+  intro?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -63,7 +59,7 @@ export function Seccion({
         <h2 id={`${id}-titulo`} className={s.titulo}>
           {titulo}
         </h2>
-        <p className={s.suave}>{intro}</p>
+        {intro ? <p className={s.suave}>{intro}</p> : null}
       </div>
       {children}
     </section>
@@ -107,28 +103,7 @@ export function Flexometro({
   );
 }
 
-export function Dialogo({
-  pose,
-  children,
-}: {
-  pose: MascotPose;
-  children: ReactNode;
-}) {
-  return (
-    <div className={s.dialogo}>
-      <div className={s.pedestal}>
-        <Mascot pose={pose} size="sm" />
-      </div>
-      <div className={s.globo}>
-        <p className={s.menor} style={{ fontWeight: 700 }}>
-          {brand.mascot.name}
-        </p>
-        <p>{children}</p>
-      </div>
-    </div>
-  );
-}
-
+// Medalla discreta: una tuerca de línea; rellena solo cuando ya se obtuvo.
 export function Tuerca({
   icono: Icono,
   ganado,
@@ -136,30 +111,24 @@ export function Tuerca({
   icono: Icon;
   ganado: boolean;
 }) {
-  const hexagono = "36,2 68,20 68,52 36,70 4,52 4,20";
   return (
     <svg
-      viewBox="0 0 72 76"
+      viewBox="0 0 40 44"
       className={s.tuerca}
       data-ganado={ganado}
       aria-hidden
     >
-      <polygon
-        className={s.tuercaCanto}
-        points={hexagono}
-        transform="translate(0 5)"
-      />
-      <polygon className={s.tuercaCara} points={hexagono} />
-      <Icono x={20} y={20} size={32} weight="bold" className={s.tuercaIcono} />
+      <polygon points="20,2 38,12 38,32 20,42 2,32 2,12" />
+      <Icono x={11} y={13} size={18} weight="bold" />
     </svg>
   );
 }
 
 const avisos = {
-  info: { icono: Info, fondo: "overol-suave", color: "overol" },
-  exito: { icono: CheckCircle, fondo: "visto-suave", color: "visto" },
-  atencion: { icono: WarningCircle, fondo: "casco-suave", color: "tinta" },
-  error: { icono: XCircle, fondo: "teja-suave", color: "teja" },
+  info: { icono: Info, fondo: "enlace-suave", color: "enlace" },
+  exito: { icono: CheckCircle, fondo: "exito-suave", color: "exito" },
+  atencion: { icono: WarningCircle, fondo: "aviso-suave", color: "tinta" },
+  error: { icono: XCircle, fondo: "error-suave", color: "error" },
 } as const;
 
 export function Aviso({
@@ -169,20 +138,20 @@ export function Aviso({
 }: {
   tipo: keyof typeof avisos;
   titulo: string;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   const { icono: Icono, fondo, color } = avisos[tipo];
   return (
     <div className={s.aviso} style={{ background: `var(--g-${fondo})` }}>
       <Icono
-        size={24}
+        size={22}
         weight="fill"
         aria-hidden
         style={{ color: `var(--g-${color})` }}
       />
       <div>
         <p style={{ fontWeight: 700 }}>{titulo}</p>
-        <p>{children}</p>
+        {children ? <p>{children}</p> : null}
       </div>
     </div>
   );

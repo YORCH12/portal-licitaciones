@@ -1,42 +1,165 @@
-// Paleta propuesta para el rediseño (R01). Fuente única de la página /diseno:
-// de aquí salen las variables CSS, la tabla de contraste y su prueba.
-// Solo tiene efecto dentro de `.guia`; los tokens globales cambian en R03.
+// Paletas propuestas para el rediseño (R01b). Fuente única de la página
+// /diseno: de aquí salen las variables CSS, el selector, la tabla de contraste
+// y su prueba. Solo tienen efecto dentro de `.guia`; los tokens globales
+// cambian en R03.
 
 export type Modo = "claro" | "oscuro";
+export type PaletaId = "A" | "B" | "C" | "D";
 
-export const paleta = {
-  // Superficies y texto
-  fondo: { claro: "#f2f7fd", oscuro: "#0e1829" },
-  superficie: { claro: "#ffffff", oscuro: "#17253c" },
-  hundido: { claro: "#e4edf8", oscuro: "#22344f" },
-  tinta: { claro: "#14233b", oscuro: "#ecf3fb" },
-  "tinta-suave": { claro: "#4a5d78", oscuro: "#abbdd6" },
-  linea: { claro: "#d3dfed", oscuro: "#2d4162" },
-  "linea-fuerte": { claro: "#6f84a1", oscuro: "#7a91b3" },
-  cielo: { claro: "#cbe4fb", oscuro: "#34618f" },
-  // Acción principal y avance
-  casco: { claro: "#ffc42e", oscuro: "#ffc42e" },
-  "casco-canto": { claro: "#a97000", oscuro: "#a87200" },
-  "casco-suave": { claro: "#fff0c4", oscuro: "#463a1c" },
-  "sobre-casco": { claro: "#14233b", oscuro: "#14233b" },
-  // Enlaces, selección e información
-  overol: { claro: "#1d5fb8", oscuro: "#86bdff" },
-  "overol-canto": { claro: "#133f7c", oscuro: "#4a7fbe" },
-  "overol-suave": { claro: "#dfecfb", oscuro: "#1f3a5e" },
-  "sobre-overol": { claro: "#ffffff", oscuro: "#0e1829" },
-  // Terminado
-  visto: { claro: "#1a7a4c", oscuro: "#5bd097" },
-  "visto-canto": { claro: "#0f5232", oscuro: "#2f8a5d" },
-  "visto-suave": { claro: "#dcf3e6", oscuro: "#173f33" },
-  "sobre-visto": { claro: "#ffffff", oscuro: "#0e1829" },
-  // Error y acciones que borran
-  teja: { claro: "#bd3a26", oscuro: "#ff9583" },
-  "teja-canto": { claro: "#822413", oscuro: "#bb5443" },
-  "teja-suave": { claro: "#fce5e0", oscuro: "#4a2529" },
-  "sobre-teja": { claro: "#ffffff", oscuro: "#0e1829" },
-} as const satisfies Record<string, Record<Modo, string>>;
+type Tono = Record<Modo, string>;
 
-export type Color = keyof typeof paleta;
+// El modo oscuro es negro y sus superficies son grises neutros, iguales en las
+// cuatro paletas. En claro, cada paleta tiñe apenas sus fondos.
+const oscuro = {
+  fondo: "#000000",
+  superficie: "#111111",
+  hundido: "#222222",
+  realce: "#3d3d3d",
+  tinta: "#f5f5f5",
+  "tinta-suave": "#b5b5b5",
+  linea: "#2e2e2e",
+  "linea-fuerte": "#7d7d7d",
+} as const;
+
+type Base = keyof typeof oscuro;
+
+function base(claro: Record<Base, string>): Record<Base, Tono> {
+  const tono = (c: Base): Tono => ({ claro: claro[c], oscuro: oscuro[c] });
+  return {
+    fondo: tono("fondo"),
+    superficie: tono("superficie"),
+    hundido: tono("hundido"),
+    realce: tono("realce"),
+    tinta: tono("tinta"),
+    "tinta-suave": tono("tinta-suave"),
+    linea: tono("linea"),
+    "linea-fuerte": tono("linea-fuerte"),
+  };
+}
+
+const exito = {
+  exito: { claro: "#1a7a4c", oscuro: "#5bd097" },
+  "exito-suave": { claro: "#dcf3e6", oscuro: "#0f2e20" },
+  "sobre-exito": { claro: "#ffffff", oscuro: "#000000" },
+};
+
+const error = {
+  error: { claro: "#bd3a26", oscuro: "#ff9583" },
+  "error-canto": { claro: "#822413", oscuro: "#ff9583" },
+  "error-suave": { claro: "#fce5e0", oscuro: "#3d1a14" },
+  "sobre-error": { claro: "#ffffff", oscuro: "#000000" },
+};
+
+const A = {
+  ...base({
+    fondo: "#f2f7fd",
+    superficie: "#ffffff",
+    hundido: "#e4edf8",
+    realce: "#cbe4fb",
+    tinta: "#14233b",
+    "tinta-suave": "#4a5d78",
+    linea: "#d3dfed",
+    "linea-fuerte": "#6f84a1",
+  }),
+  principal: { claro: "#ffc42e", oscuro: "#ffc42e" },
+  "principal-canto": { claro: "#a97000", oscuro: "#ffc42e" },
+  "sobre-principal": { claro: "#14233b", oscuro: "#1a1300" },
+  enlace: { claro: "#1d5fb8", oscuro: "#86bdff" },
+  "enlace-suave": { claro: "#dfecfb", oscuro: "#14263d" },
+  cinta: { claro: "#ffc42e", oscuro: "#ffc42e" },
+  "sobre-cinta": { claro: "#14233b", oscuro: "#1a1300" },
+  "aviso-suave": { claro: "#fff0c4", oscuro: "#332700" },
+  ...exito,
+  ...error,
+} satisfies Record<string, Tono>;
+
+export type Color = keyof typeof A;
+type Paleta = Record<Color, Tono>;
+
+const B: Paleta = {
+  ...base({
+    fondo: "#f5f7fb",
+    superficie: "#ffffff",
+    hundido: "#e6ebf4",
+    realce: "#d6e2fb",
+    tinta: "#111c33",
+    "tinta-suave": "#4b5872",
+    linea: "#d5dce9",
+    "linea-fuerte": "#72809a",
+  }),
+  principal: { claro: "#1d4ed8", oscuro: "#3568ee" },
+  "principal-canto": { claro: "#163ba6", oscuro: "#5f8bff" },
+  "sobre-principal": { claro: "#ffffff", oscuro: "#ffffff" },
+  enlace: { claro: "#1d4ed8", oscuro: "#8fb1ff" },
+  "enlace-suave": { claro: "#e3ebfd", oscuro: "#15213f" },
+  cinta: { claro: "#f5a623", oscuro: "#f5a623" },
+  "sobre-cinta": { claro: "#111c33", oscuro: "#1a1000" },
+  "aviso-suave": { claro: "#fdeccd", oscuro: "#352405" },
+  ...exito,
+  ...error,
+};
+
+const C: Paleta = {
+  ...base({
+    fondo: "#f5f7f9",
+    superficie: "#ffffff",
+    hundido: "#e7ebf0",
+    realce: "#d9e0e9",
+    tinta: "#1b2533",
+    "tinta-suave": "#4d5a6b",
+    linea: "#d7dde5",
+    "linea-fuerte": "#748194",
+  }),
+  principal: { claro: "#b4541f", oscuro: "#e8935f" },
+  "principal-canto": { claro: "#853b12", oscuro: "#e8935f" },
+  "sobre-principal": { claro: "#ffffff", oscuro: "#1f0d03" },
+  enlace: { claro: "#334155", oscuro: "#b4c3d8" },
+  "enlace-suave": { claro: "#e3e8ef", oscuro: "#232a34" },
+  cinta: { claro: "#b4541f", oscuro: "#e8935f" },
+  "sobre-cinta": { claro: "#ffffff", oscuro: "#1f0d03" },
+  "aviso-suave": { claro: "#fbe8dc", oscuro: "#371c0c" },
+  ...exito,
+  // El rojo se va hacia carmín para no confundirse con el cobre.
+  error: { claro: "#b3123f", oscuro: "#ff86a5" },
+  "error-canto": { claro: "#7d0a2a", oscuro: "#ff86a5" },
+  "error-suave": { claro: "#fce4ea", oscuro: "#3d1320" },
+  "sobre-error": { claro: "#ffffff", oscuro: "#000000" },
+};
+
+const D: Paleta = {
+  ...base({
+    fondo: "#f4f8f7",
+    superficie: "#ffffff",
+    hundido: "#e3ecea",
+    realce: "#cfe6e2",
+    tinta: "#12302d",
+    "tinta-suave": "#47605d",
+    linea: "#d0dedb",
+    "linea-fuerte": "#6d8682",
+  }),
+  principal: { claro: "#0f766e", oscuro: "#35bdaf" },
+  "principal-canto": { claro: "#0a544e", oscuro: "#35bdaf" },
+  "sobre-principal": { claro: "#ffffff", oscuro: "#001a17" },
+  enlace: { claro: "#0f766e", oscuro: "#5fd4c7" },
+  "enlace-suave": { claro: "#dcf0ed", oscuro: "#0d2b28" },
+  cinta: { claro: "#eab308", oscuro: "#eab308" },
+  "sobre-cinta": { claro: "#12302d", oscuro: "#1a1300" },
+  "aviso-suave": { claro: "#fbf0c5", oscuro: "#322700" },
+  // El verde se va hacia hoja para no confundirse con el petróleo.
+  exito: { claro: "#4a7a10", oscuro: "#9bd455" },
+  "exito-suave": { claro: "#e9f4d7", oscuro: "#1f2e0c" },
+  "sobre-exito": { claro: "#ffffff", oscuro: "#000000" },
+  ...error,
+};
+
+export const paletas: Record<PaletaId, { nombre: string; colores: Paleta }> = {
+  A: { nombre: "Casco y overol", colores: A },
+  B: { nombre: "Ingeniería", colores: B },
+  C: { nombre: "Cobre y pizarra", colores: C },
+  D: { nombre: "Topográfico", colores: D },
+};
+
+export const ids = ["A", "B", "C", "D"] as const satisfies PaletaId[];
 
 export interface Par {
   uso: string;
@@ -46,119 +169,49 @@ export interface Par {
   minimo: 4.5 | 3;
 }
 
+const texto = (uso: string, frente: Color, fondo: Color): Par => ({
+  uso,
+  frente,
+  fondo,
+  minimo: 4.5,
+});
+const forma = (uso: string, frente: Color, fondo: Color): Par => ({
+  uso,
+  frente,
+  fondo,
+  minimo: 3,
+});
+
 export const pares: Par[] = [
-  { uso: "Texto sobre el fondo", frente: "tinta", fondo: "fondo", minimo: 4.5 },
-  {
-    uso: "Texto en tarjeta",
-    frente: "tinta",
-    fondo: "superficie",
-    minimo: 4.5,
-  },
-  {
-    uso: "Texto en zona hundida",
-    frente: "tinta",
-    fondo: "hundido",
-    minimo: 4.5,
-  },
-  { uso: "Texto sobre cielo", frente: "tinta", fondo: "cielo", minimo: 4.5 },
-  {
-    uso: "Texto secundario sobre el fondo",
-    frente: "tinta-suave",
-    fondo: "fondo",
-    minimo: 4.5,
-  },
-  {
-    uso: "Texto secundario en tarjeta",
-    frente: "tinta-suave",
-    fondo: "superficie",
-    minimo: 4.5,
-  },
-  {
-    uso: "Texto secundario en zona hundida",
-    frente: "tinta-suave",
-    fondo: "hundido",
-    minimo: 4.5,
-  },
-  {
-    uso: "Botón principal",
-    frente: "sobre-casco",
-    fondo: "casco",
-    minimo: 4.5,
-  },
-  { uso: "Botón azul", frente: "sobre-overol", fondo: "overol", minimo: 4.5 },
-  { uso: "Botón verde", frente: "sobre-visto", fondo: "visto", minimo: 4.5 },
-  { uso: "Botón de borrar", frente: "sobre-teja", fondo: "teja", minimo: 4.5 },
-  {
-    uso: "Enlace sobre el fondo",
-    frente: "overol",
-    fondo: "fondo",
-    minimo: 4.5,
-  },
-  {
-    uso: "Enlace en tarjeta",
-    frente: "overol",
-    fondo: "superficie",
-    minimo: 4.5,
-  },
-  {
-    uso: "Mensaje de error en tarjeta",
-    frente: "teja",
-    fondo: "superficie",
-    minimo: 4.5,
-  },
-  {
-    uso: "Estado terminado en tarjeta",
-    frente: "visto",
-    fondo: "superficie",
-    minimo: 4.5,
-  },
-  {
-    uso: "Texto secundario en tarjeta elegida",
-    frente: "tinta-suave",
-    fondo: "overol-suave",
-    minimo: 4.5,
-  },
-  { uso: "Aviso", frente: "tinta", fondo: "casco-suave", minimo: 4.5 },
-  { uso: "Información", frente: "tinta", fondo: "overol-suave", minimo: 4.5 },
-  { uso: "Confirmación", frente: "tinta", fondo: "visto-suave", minimo: 4.5 },
-  { uso: "Error", frente: "tinta", fondo: "teja-suave", minimo: 4.5 },
-  {
-    uso: "Icono de información",
-    frente: "overol",
-    fondo: "overol-suave",
-    minimo: 3,
-  },
-  {
-    uso: "Icono de confirmación",
-    frente: "visto",
-    fondo: "visto-suave",
-    minimo: 3,
-  },
-  { uso: "Icono de error", frente: "teja", fondo: "teja-suave", minimo: 3 },
-  {
-    uso: "Borde de control en tarjeta",
-    frente: "linea-fuerte",
-    fondo: "superficie",
-    minimo: 3,
-  },
-  {
-    uso: "Borde de control sobre el fondo",
-    frente: "linea-fuerte",
-    fondo: "fondo",
-    minimo: 3,
-  },
-  {
-    uso: "Canto amarillo en tarjeta",
-    frente: "casco-canto",
-    fondo: "superficie",
-    minimo: 3,
-  },
-  {
-    uso: "Contorno de foco sobre el fondo",
-    frente: "tinta",
-    fondo: "fondo",
-    minimo: 3,
-  },
+  texto("Texto sobre el fondo", "tinta", "fondo"),
+  texto("Texto en tarjeta", "tinta", "superficie"),
+  texto("Texto en zona hundida", "tinta", "hundido"),
+  texto("Texto sobre realce", "tinta", "realce"),
+  texto("Texto secundario sobre el fondo", "tinta-suave", "fondo"),
+  texto("Texto secundario en tarjeta", "tinta-suave", "superficie"),
+  texto("Texto secundario en zona hundida", "tinta-suave", "hundido"),
+  texto("Botón principal", "sobre-principal", "principal"),
+  texto("Botón de borrar", "sobre-error", "error"),
+  texto("Enlace sobre el fondo", "enlace", "fondo"),
+  texto("Enlace en tarjeta", "enlace", "superficie"),
+  texto("Enlace en zona hundida", "enlace", "hundido"),
+  texto("Error en tarjeta", "error", "superficie"),
+  texto("Terminado en tarjeta", "exito", "superficie"),
+  texto("Aviso", "tinta", "aviso-suave"),
+  texto("Información", "tinta", "enlace-suave"),
+  texto("Confirmación", "tinta", "exito-suave"),
+  texto("Mensaje de error", "tinta", "error-suave"),
+  forma("Icono de información", "enlace", "enlace-suave"),
+  forma("Icono de confirmación", "exito", "exito-suave"),
+  forma("Icono de error", "error", "error-suave"),
+  forma("Palomita de lección vista", "sobre-exito", "exito"),
+  forma("Borde de control en tarjeta", "linea-fuerte", "superficie"),
+  forma("Borde de control sobre el fondo", "linea-fuerte", "fondo"),
+  forma("Borde del botón principal", "principal-canto", "superficie"),
+  forma("Marcas de la cinta", "sobre-cinta", "cinta"),
+  forma("Gancho sobre la pista", "tinta", "hundido"),
+  forma("Marca de lo elegido", "enlace", "hundido"),
+  forma("Contorno de foco", "tinta", "fondo"),
 ];
 
 function luminancia(hex: string): number {
@@ -175,8 +228,9 @@ export function contraste(a: string, b: string): number {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
-export function contrasteDelPar(par: Par, modo: Modo): number {
-  return contraste(paleta[par.frente][modo], paleta[par.fondo][modo]);
+export function contrasteDelPar(id: PaletaId, par: Par, modo: Modo): number {
+  const { colores } = paletas[id];
+  return contraste(colores[par.frente][modo], colores[par.fondo][modo]);
 }
 
 // Redondea hacia abajo para no mostrar como 4.5 algo que no llega.
@@ -184,14 +238,30 @@ export function cifra(valor: number): string {
   return (Math.floor(valor * 10) / 10).toFixed(1);
 }
 
-function variables(modo: Modo): string {
-  return Object.entries(paleta)
+// Con el cursor encima, el botón se aleja del color de su letra: el contraste
+// sube, nunca baja.
+function encima(id: PaletaId, letra: Color, modo: Modo): string {
+  const claridad = luminancia(paletas[id].colores[letra][modo]);
+  return claridad > 0.5 ? "#000000" : "#ffffff";
+}
+
+function variables(id: PaletaId, modo: Modo): string {
+  return Object.entries(paletas[id].colores)
     .map(([nombre, valor]) => `--g-${nombre}:${valor[modo]};`)
+    .concat(
+      `--g-encima-principal:${encima(id, "sobre-principal", modo)};`,
+      `--g-encima-error:${encima(id, "sobre-error", modo)};`,
+    )
     .join("");
 }
 
 // `data-modo` fuerza un modo en una muestra, sin importar el tema elegido.
-export const cssPaleta = [
-  `.guia,.guia [data-modo=claro]{${variables("claro")}}`,
-  `.dark .guia,.guia [data-modo=oscuro]{${variables("oscuro")}}`,
-].join("\n");
+export const cssPaletas = ids
+  .flatMap((id) => {
+    const guia = `.guia[data-paleta=${id}]`;
+    return [
+      `${guia},${guia} [data-modo=claro]{${variables(id, "claro")}}`,
+      `.dark ${guia},${guia} [data-modo=oscuro]{${variables(id, "oscuro")}}`,
+    ];
+  })
+  .join("\n");

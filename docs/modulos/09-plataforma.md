@@ -117,3 +117,8 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
   (`--g-*`) que solo existen dentro de esa página; los tokens globales y las
   pantallas no cambian hasta R03. `paleta.test.ts` comprueba el contraste AA en
   claro y oscuro. La ruta es pública, con `noindex`, y usa datos de ejemplo.
+- 2026-12-21: la guía se ajustó a un estilo profesional (R01b): oscuro en negro,
+  ruta del curso en lugar de camino, meta semanal, relieve mínimo y Casquito solo
+  en bienvenida, vacío y curso terminado. `/diseno` permite comparar cuatro
+  paletas y `paleta.test.ts` las comprueba en claro y oscuro. Falta elegir una
+  (R02).
