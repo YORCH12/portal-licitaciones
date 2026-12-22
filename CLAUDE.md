@@ -65,7 +65,8 @@ integraciones externas.
 
 ## Reglas de trabajo con Claude
 
-- Haz commit y push solo cuando el usuario lo pida.
+- Haz commit y push solo cuando el usuario lo pida, salvo el agente
+  `aprobador`: con `/auto` los hace en `rediseno-amigable` tras aprobar.
 - Si sugieres un mensaje de commit, no incluyas "Co-Authored-By" ni menciones a
   Claude.
 - Las tareas están en `docs/tareas.md`. Con `/tarea` las implementa el agente
