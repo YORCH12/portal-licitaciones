@@ -112,3 +112,8 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
 - 2026-12-21: `features/platform/components` suma `AdminLayout`,
   `AdminMobileMenu` y `adminNav` para las rutas `(admin)`, que reutilizan
   `SideNav`. **No hay sesión ni control de roles: `/admin` es público.**
+- 2026-12-21: se propuso la guía de diseño en `docs/diseno.md`, con muestra en
+  `/diseno` (`features/platform/components/diseno`). Usa variables propias
+  (`--g-*`) que solo existen dentro de esa página; los tokens globales y las
+  pantallas no cambian hasta R03. `paleta.test.ts` comprueba el contraste AA en
+  claro y oscuro. La ruta es pública, con `noindex`, y usa datos de ejemplo.

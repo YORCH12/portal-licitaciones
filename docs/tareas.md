@@ -49,7 +49,7 @@ deben usar el integrador, el revisor y el aprobador en esa tarea.
 
 | ID  | Tarea | Responsable | Depende de | Listo cuando | Modelo | Estado |
 | --- | ----- | ----------- | ---------- | ------------ | ------ | ------ |
-| R01 | Guía de diseño: colores, tipografía, botones con relieve, tarjetas, mascota, movimiento, tono y accesibilidad, con una página de muestra en `/diseno` | agente | | `docs/diseno.md` cubre claro y oscuro con contraste AA; `/diseno` compila y muestra cada pieza | opus | pendiente |
+| R01 | Guía de diseño: colores, tipografía, botones con relieve, tarjetas, mascota, movimiento, tono y accesibilidad, con una página de muestra en `/diseno` | agente | | `docs/diseno.md` cubre claro y oscuro con contraste AA; `/diseno` compila y muestra cada pieza | opus | hecha |
 | R02 | Revisar `/diseno` y aprobar o pedir cambios | tú | R01 | Tu visto bueno anotado en `docs/diseno.md` | | pendiente |
 | R03 | Aplicar la guía a tokens y componentes `ui` | agente | R02 | Sin colores fijos en componentes; `/diseno` usa los componentes reales; pasan las cuatro comprobaciones | opus | pendiente |
 | R04 | Rediseñar la navegación del suscriptor (escritorio y móvil) | agente | R03 | Usable a 375, 768 y 1280 px y con teclado | sonnet | pendiente |

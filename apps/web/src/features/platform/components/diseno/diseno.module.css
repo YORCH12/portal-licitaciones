@@ -1,0 +1,900 @@
+/* Estilos de muestra de la guía de diseño (R01). Solo se aplican dentro de
+   /diseno; las variables --g-* salen de paleta.ts. */
+
+.guia {
+  --g-radio-control: 0.875rem;
+  --g-radio-tarjeta: 1.25rem;
+  --g-radio-sobrio: 0.625rem;
+  --g-canto: 4px;
+  --g-rapido: 120ms;
+  --g-normal: 240ms;
+  --g-fiesta: 600ms;
+  --g-salida: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --g-rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  min-height: 100dvh;
+  background: var(--g-fondo);
+  color: var(--g-tinta);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.guia a:focus-visible,
+.guia button:focus-visible,
+.guia input:focus-visible,
+.guia [tabindex]:focus-visible {
+  outline: 3px solid var(--g-tinta);
+  outline-offset: 3px;
+}
+
+.contenedor {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Tipografía */
+
+.titular,
+.titulo,
+.subtitulo {
+  text-wrap: balance;
+}
+
+.titular {
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.titulo {
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.subtitulo {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.menor {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.suave {
+  color: var(--g-tinta-suave);
+}
+
+.cifras {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cabecera e índice */
+
+.cabecera {
+  background: var(--g-cielo);
+  overflow: hidden;
+}
+
+.cabeceraFila {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1.25rem 0;
+}
+
+.cabeceraTexto {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  padding-block: 1rem 1.5rem;
+}
+
+.cabeceraTexto p {
+  max-width: 54ch;
+}
+
+.cabeceraMascota {
+  justify-self: center;
+  align-self: end;
+  margin-bottom: -1.5rem;
+}
+
+.indice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding-block: 1rem;
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--g-overol);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.enlace:hover {
+  text-decoration-thickness: 3px;
+}
+
+.seccion {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 2.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.intro {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 62ch;
+}
+
+.rejilla {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+
+.rejillaCuatro {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+.dosColumnas {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pila {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+@media (min-width: 56rem) {
+  .cabeceraFila {
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+  }
+
+  .cabeceraTexto {
+    padding-block: 2.5rem 3.5rem;
+  }
+
+  .dosColumnas {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Botones con relieve: el canto es una sombra sólida y, al presionar, el botón
+   baja esa misma altura. No cambia el tamaño, así que nada se mueve alrededor. */
+
+.boton {
+  --cara: var(--g-superficie);
+  --canto: var(--g-linea-fuerte);
+  --letra: var(--g-tinta);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  margin-bottom: var(--g-canto);
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--g-radio-control);
+  background: var(--cara);
+  box-shadow: 0 var(--g-canto) 0 var(--canto);
+  color: var(--letra);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    transform var(--g-rapido) var(--g-salida),
+    box-shadow var(--g-rapido) var(--g-salida),
+    background-color var(--g-rapido) linear;
+}
+
+.boton:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--cara), white 14%);
+}
+
+.boton:active:not(:disabled),
+.boton[data-muestra="presionado"] {
+  transform: translateY(var(--g-canto));
+  box-shadow: 0 0 0 var(--canto);
+}
+
+.boton[data-muestra="foco"] {
+  outline: 3px solid var(--g-tinta);
+  outline-offset: 3px;
+}
+
+.boton:disabled {
+  background: var(--g-hundido);
+  box-shadow: none;
+  color: var(--g-tinta-suave);
+  cursor: not-allowed;
+}
+
+.boton[aria-busy="true"] {
+  cursor: progress;
+}
+
+.principal {
+  --cara: var(--g-casco);
+  --canto: var(--g-casco-canto);
+  --letra: var(--g-sobre-casco);
+}
+
+.secundario {
+  border: 2px solid var(--g-linea-fuerte);
+}
+
+.secundario:hover:not(:disabled) {
+  background: var(--g-hundido);
+}
+
+.azul {
+  --cara: var(--g-overol);
+  --canto: var(--g-overol-canto);
+  --letra: var(--g-sobre-overol);
+}
+
+.verde {
+  --cara: var(--g-visto);
+  --canto: var(--g-visto-canto);
+  --letra: var(--g-sobre-visto);
+}
+
+.borrar {
+  --cara: var(--g-teja);
+  --canto: var(--g-teja-canto);
+  --letra: var(--g-sobre-teja);
+}
+
+/* Aclarar un botón con letra blanca le quitaría contraste: en claro se
+   oscurece. */
+.azul:hover:not(:disabled),
+.verde:hover:not(:disabled),
+.borrar:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--cara), var(--canto) 18%);
+}
+
+.textoSolo {
+  background: transparent;
+  box-shadow: none;
+  color: var(--g-overol);
+}
+
+.textoSolo:hover:not(:disabled) {
+  background: var(--g-hundido);
+}
+
+.ancho {
+  width: 100%;
+}
+
+.gira {
+  animation: girar 900ms linear infinite;
+}
+
+/* Tarjetas */
+
+.tarjeta {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 2px solid var(--g-linea);
+  border-radius: var(--g-radio-tarjeta);
+  background: var(--g-superficie);
+  color: var(--g-tinta);
+}
+
+.tarjetaAccion {
+  margin-bottom: var(--g-canto);
+  border-color: var(--g-linea-fuerte);
+  box-shadow: 0 var(--g-canto) 0 var(--g-linea-fuerte);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--g-rapido) var(--g-salida),
+    box-shadow var(--g-rapido) var(--g-salida),
+    background-color var(--g-rapido) linear;
+}
+
+.tarjetaAccion:hover {
+  background: color-mix(in oklab, var(--g-superficie), var(--g-hundido) 55%);
+}
+
+.tarjetaAccion:active {
+  transform: translateY(var(--g-canto));
+  box-shadow: 0 0 0 var(--g-linea-fuerte);
+}
+
+.tarjetaAccion[aria-pressed="true"] {
+  border-color: var(--g-overol);
+  background: var(--g-overol-suave);
+  box-shadow: 0 var(--g-canto) 0 var(--g-overol);
+}
+
+.tarjetaHundida {
+  border-style: dashed;
+  border-color: var(--g-linea-fuerte);
+  background: transparent;
+}
+
+.icono {
+  display: grid;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: var(--g-radio-control);
+  background: var(--g-overol-suave);
+  color: var(--g-overol);
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  background: var(--g-hundido);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.etiquetaCasco {
+  background: var(--g-casco-suave);
+}
+
+.etiquetaVisto {
+  background: var(--g-visto-suave);
+}
+
+.etiquetaTeja {
+  background: var(--g-teja-suave);
+}
+
+.etiquetaOverol {
+  background: var(--g-overol-suave);
+}
+
+/* Flexómetro: la barra de avance es una cinta de medir que se va sacando. El
+   gancho oscuro marca el punto exacto y da el contraste que el amarillo no
+   tiene sobre fondos claros. */
+
+.flexometro {
+  height: 1.5rem;
+  border: 2px solid var(--g-linea-fuerte);
+  border-radius: 0.5rem;
+  background: var(--g-hundido);
+  overflow: hidden;
+}
+
+.cinta {
+  width: 100%;
+  height: 100%;
+  border-right: 5px solid var(--g-tinta);
+  background:
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 38px,
+        var(--g-sobre-casco) 38px 40px
+      )
+      left bottom / 100% 70% no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 8px,
+        var(--g-sobre-casco) 8px 9px,
+        transparent 9px 10px
+      )
+      left bottom / 100% 35% no-repeat,
+    var(--g-casco);
+  transition: width var(--g-fiesta) var(--g-salida);
+}
+
+.cinta[data-vacia="true"] {
+  border-right-width: 0;
+}
+
+/* Camino de lecciones: losas unidas por un trazo de plano. */
+
+.camino {
+  --losa: 4.5rem;
+  --alto: 7.25rem;
+
+  position: relative;
+  display: grid;
+}
+
+.tramo {
+  position: relative;
+  height: var(--alto);
+  padding-left: calc(var(--x) * 1px);
+}
+
+.tramo:last-child {
+  height: auto;
+}
+
+.trazo {
+  position: absolute;
+  top: 2.25rem;
+  left: 2.25rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--g-linea-fuerte);
+  stroke-dasharray: 2 12;
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.trazo[data-hecho="true"] {
+  stroke: var(--g-visto);
+  stroke-dasharray: none;
+}
+
+.paso {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--losa) 1fr;
+  gap: 1rem;
+  align-items: center;
+  border-radius: 1.375rem;
+  text-align: left;
+}
+
+.pasoAccion {
+  width: 100%;
+  cursor: pointer;
+}
+
+.losa {
+  display: grid;
+  width: var(--losa);
+  height: calc(var(--losa) - 6px);
+  margin-bottom: 6px;
+  place-items: center;
+  border: 2px solid var(--g-linea-fuerte);
+  border-radius: 1.375rem;
+  background: var(--g-superficie);
+  box-shadow: 0 6px 0 var(--g-linea-fuerte);
+  color: var(--g-tinta);
+  font-size: 1.5rem;
+  font-weight: 800;
+  transition:
+    transform var(--g-rapido) var(--g-salida),
+    box-shadow var(--g-rapido) var(--g-salida);
+}
+
+.pasoAccion:active .losa {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 var(--g-linea-fuerte);
+}
+
+.paso[data-estado="vista"] .losa {
+  border-color: var(--g-visto);
+  background: var(--g-visto);
+  box-shadow: 0 6px 0 var(--g-visto-canto);
+  color: var(--g-sobre-visto);
+}
+
+.paso[data-estado="actual"] .losa {
+  border-color: var(--g-casco);
+  background: var(--g-casco);
+  box-shadow: 0 6px 0 var(--g-casco-canto);
+  color: var(--g-sobre-casco);
+  animation: asentar var(--g-normal) var(--g-rebote);
+}
+
+/* La meta no se presiona, así que va sin canto. */
+.guia .pasoFinal .losa {
+  box-shadow: none;
+}
+
+.pasoTexto {
+  display: grid;
+  gap: 0.125rem;
+  padding-block: 0.25rem;
+}
+
+.pasoTitulo {
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Semana y logros */
+
+.semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.375rem;
+}
+
+.dia {
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.diaMarca {
+  display: grid;
+  width: 100%;
+  max-width: 2.75rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 2px dashed var(--g-linea-fuerte);
+  border-radius: 0.75rem;
+}
+
+.dia[data-hecho="true"] .diaMarca {
+  border: 0;
+  background: var(--g-casco);
+  color: var(--g-sobre-casco);
+}
+
+.logro {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.tuerca {
+  display: block;
+  width: 4.5rem;
+  height: 4.75rem;
+}
+
+.tuercaCanto {
+  fill: var(--g-casco-canto);
+}
+
+.tuercaCara {
+  fill: var(--g-casco);
+}
+
+.tuercaIcono {
+  color: var(--g-sobre-casco);
+}
+
+.tuerca[data-ganado="false"] .tuercaCanto {
+  fill: none;
+}
+
+.tuerca[data-ganado="false"] .tuercaCara {
+  fill: var(--g-hundido);
+  stroke: var(--g-linea-fuerte);
+  stroke-dasharray: 5 5;
+  stroke-width: 2;
+}
+
+.tuerca[data-ganado="false"] .tuercaIcono {
+  color: var(--g-tinta-suave);
+}
+
+/* Mascota */
+
+.pedestal {
+  display: grid;
+  place-items: end center;
+  padding: 0.75rem 0.75rem 0;
+  border-radius: var(--g-radio-tarjeta);
+  background: var(--g-cielo);
+  overflow: hidden;
+}
+
+.dialogo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.dialogo .pedestal {
+  width: 6rem;
+}
+
+.globo {
+  position: relative;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--g-linea-fuerte);
+  border-radius: var(--g-radio-control);
+  background: var(--g-superficie);
+}
+
+.globo::before {
+  position: absolute;
+  top: 50%;
+  left: -9px;
+  width: 14px;
+  height: 14px;
+  border: solid var(--g-linea-fuerte);
+  border-width: 0 0 2px 2px;
+  background: var(--g-superficie);
+  content: "";
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Celebración */
+
+.fiesta {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.fiestaMascota {
+  position: relative;
+  animation: saltar var(--g-fiesta) var(--g-rebote);
+}
+
+.confeti {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 0.1875rem;
+  opacity: 0;
+  animation: esparcir 900ms var(--g-salida);
+}
+
+/* Avisos y campos */
+
+.aviso {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--g-radio-control);
+  color: var(--g-tinta);
+}
+
+.campo {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.entrada {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.875rem;
+  border: 2px solid var(--g-linea-fuerte);
+  border-radius: var(--g-radio-control);
+  background: var(--g-superficie);
+  color: var(--g-tinta);
+}
+
+.entrada::placeholder {
+  color: var(--g-tinta-suave);
+  opacity: 1;
+}
+
+.entrada[aria-invalid="true"] {
+  border-color: var(--g-teja);
+}
+
+.mensajeError {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--g-teja);
+  font-weight: 600;
+}
+
+.hueso {
+  height: 1rem;
+  border-radius: 0.5rem;
+  background: var(--g-hundido);
+  animation: latir 1.6s ease-in-out infinite;
+}
+
+/* Color y tablas */
+
+.muestra {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.muestraColor {
+  height: 3rem;
+  border: 1px solid var(--g-linea-fuerte);
+  border-radius: 0.75rem;
+}
+
+.tablaMarco {
+  border: 2px solid var(--g-linea);
+  border-radius: var(--g-radio-tarjeta);
+  background: var(--g-superficie);
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--g-linea);
+  vertical-align: middle;
+}
+
+.tabla th {
+  font-weight: 700;
+}
+
+.tabla tbody th {
+  font-weight: 500;
+}
+
+.tabla tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.tabla .numero {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.parMuestra {
+  display: inline-grid;
+  width: 2.5rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 1px solid var(--g-linea-fuerte);
+  border-radius: 0.375rem;
+  font-weight: 700;
+}
+
+/* Administración: mismos colores, sin juego. */
+
+.sobrio {
+  --g-radio-control: var(--g-radio-sobrio);
+  --g-radio-tarjeta: var(--g-radio-sobrio);
+  --g-canto: 2px;
+
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--g-linea);
+  border-radius: 0.875rem;
+  background: var(--g-fondo);
+}
+
+.sobrio .tarjeta {
+  border-width: 1px;
+}
+
+.sobrio .boton {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  font-weight: 600;
+}
+
+.cifraGrande {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.lista {
+  display: grid;
+}
+
+.renglon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--g-linea);
+}
+
+.renglon:first-child {
+  border-top: 0;
+}
+
+.modo {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 2px solid var(--g-linea);
+  border-radius: var(--g-radio-tarjeta);
+  background: var(--g-fondo);
+  color: var(--g-tinta);
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes asentar {
+  from {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes saltar {
+  0% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: translateY(-14px) scale(1.04);
+  }
+}
+
+@keyframes esparcir {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      rotate(160deg);
+  }
+}
+
+@keyframes latir {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* globals.css reduce las duraciones a 0.01 ms; una animación infinita a esa
+   velocidad parpadearía, así que aquí se quitan del todo. */
+@media (prefers-reduced-motion: reduce) {
+  .gira,
+  .hueso,
+  .fiestaMascota,
+  .confeti,
+  .paso[data-estado="actual"] .losa {
+    animation: none;
+  }
+
+  .confeti {
+    display: none;
+  }
+}
