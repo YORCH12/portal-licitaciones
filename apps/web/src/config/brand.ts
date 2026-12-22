@@ -9,13 +9,46 @@ export const brand = {
     name: "Casquito",
     basePath: "/images/mascot",
   },
-  // Datos de ejemplo, provisionales. Reemplazar con los reales.
+  // Solo lo autorizado en docs/instructor.md.
   instructor: {
-    name: "Ing. Rodrigo Zárate Beltrán",
-    role: "Ingeniero civil, especialista en licitaciones de obra pública",
-    bio: "Veintidós años en obra pública y privada: residente de obra, superintendente y, desde 2014, responsable de propuestas en concursos de pavimentación, agua potable y edificación.",
-    method:
-      "Primero se leen las bases, después se cotiza. Una cláusula mal leída cuesta más que cualquier error de precio.",
-    photoUrl: "/images/instructor.jpg",
+    name: "Ing. Jorge Armando Mendoza Ramírez",
+    role: "Instructor y titular de APCOM",
+    headline:
+      "Director de proyectos · Licitaciones internacionales · Infraestructura, agua y energía",
+    education: [
+      "Ingeniero Civil (Instituto Politécnico Nacional)",
+      "Maestría en Diseño y Gestión de Proyectos (UNIR)",
+    ],
+    highlights: [
+      {
+        value: "Más de 20 años",
+        label:
+          "en licitaciones, dirección de proyectos, procurement estratégico y desarrollo de negocios en Latinoamérica",
+      },
+      {
+        value: "USD 220 millones",
+        label: "ha participado en la estructuración de propuestas superiores a esta cifra",
+      },
+      {
+        value: "USD 50 millones",
+        label: "ha participado en la gestión de proyectos con inversiones mayores a esta cifra",
+      },
+    ],
+    sectors: [
+      "Agua",
+      "Energía",
+      "Infraestructura",
+      "Construcción industrial",
+      "Desarrollo inmobiliario",
+    ],
+    areas: [
+      "Dirección de proyectos",
+      "Procurement",
+      "Administración contractual",
+      "Evaluación técnico-económica",
+      "Desarrollo de licitaciones",
+      "Alianzas",
+    ],
+    photoUrl: "/images/instructor-jorge-mendoza.jpg",
   },
 } as const;

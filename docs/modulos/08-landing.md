@@ -26,7 +26,7 @@ Presentar el propósito y la oferta de APCOM a personas visitantes.
 - "Suscribirme" e "Ingresar" (`components/app/AccessButton`) solo muestran un
   aviso; no hay registro, sesión ni cobros. En T15 pasan a ser enlaces.
 - Provisional, por revisar antes de publicar: respuestas frecuentes (pendientes
-  de revisión legal), datos del instructor (`brand.instructor`), precios de
+  de revisión legal), precios de
   ejemplo y correo de contacto `contacto@apcom.example`.
 - No incluye captura de leads ni analítica de terceros.
 
@@ -54,3 +54,7 @@ Presentar el propósito y la oferta de APCOM a personas visitantes.
 - 2026-12-21: se migraron la landing y las páginas legales (T12).
 - 2026-12-21: el producto pasa a llamarse APCOM en la marca, los títulos y los
   metadatos de la web (R03b). La marca sale de `brand.name`.
+- 2026-12-21: la sección del instructor muestra los datos autorizados en
+  `docs/instructor.md` (`brand.instructor`) y su foto, recortada y sin metadatos,
+  en `public/images/instructor-jorge-mendoza.jpg`. Se quitaron de las preguntas
+  frecuentes la factura y el borrado de documentos, que no existen (R03c).

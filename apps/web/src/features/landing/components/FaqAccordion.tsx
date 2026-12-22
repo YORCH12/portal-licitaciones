@@ -24,15 +24,11 @@ const faqs = [
   },
   {
     q: "¿Qué pasa con mis documentos?",
-    a: "Se usan solo para generar tu análisis. Puedes borrarlos desde tu cuenta cuando quieras.",
+    a: "Se usan solo para generar tu análisis.",
   },
   {
     q: "¿Cómo cancelo?",
     a: "Desde Cuenta, en Administrar suscripción. Conservas el acceso hasta el fin del periodo pagado.",
-  },
-  {
-    q: "¿Hay factura?",
-    a: "Sí. Capturas tus datos fiscales en tu cuenta y la factura se emite con cada cobro.",
   },
 ];
 
