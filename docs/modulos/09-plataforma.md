@@ -64,3 +64,11 @@ Proveer convenciones e infraestructura compartidas para la web y la API.
   `tailwind-merge`), el alias de `components.json` y la utilidad de la maqueta;
   se quitó la dependencia `cn`. Si `shadcn add` genera `import ... from "cn"`,
   hay que cambiarlo a `@/lib/utils`.
+- 2026-12-21: se migraron de la maqueta `src/config/brand.ts`,
+  `src/config/env.ts`, `src/types/domain.ts` y `src/lib/format.ts`. `env` lee
+  `NEXT_PUBLIC_APP_URL` y `NEXT_PUBLIC_API_URL`. Los tipos de dominio son un
+  borrador para las pantallas con datos simulados y no coinciden del todo con la
+  base: `SubscriptionStatus` no incluye `pending`, `paused` ni `expired` y añade
+  `none`; `Role` añade `visitor`, que no existe en `app_role`. No deben usarse
+  para autorizar. Los datos de `brand` (nombre, contacto, instructor, mascota)
+  son provisionales.

@@ -13,7 +13,7 @@ arriba abajo, cuyas dependencias estén `por confirmar` o `hecha`.
 | T04 | Que la web lea sus variables: documentar `apps/web/.env.local` en README y `.env.example` | agente | | Las instrucciones separan variables de web y API; web pasa lint y build | hecha |
 | T05 | Crear `dialog`, `alert-dialog`, `sheet`, `textarea`, `toggle` y `toggle-group` con Base UI | agente | | Existen en `components/ui`; web pasa typecheck, lint y build | hecha |
 | T06 | Igualar `Progress` y botón `destructive` a la maqueta y usar una sola utilidad de clases | agente | | Ningún componente importa `cn` de otra fuente que la elegida; web pasa typecheck, lint, test y build | hecha |
-| T07 | Migrar `config`, `types` y `lib/format` | agente | | Web pasa typecheck y lint | pendiente |
+| T07 | Migrar `config`, `types` y `lib/format` | agente | | Web pasa typecheck y lint | hecha |
 | T08 | Migrar `components/app` (AppLink, AppImage y estados) | agente | T05, T07 | Sin imports de TanStack; web pasa typecheck, lint y build | pendiente |
 | T09 | Migrar layout del suscriptor y cambiar `/dashboard` por `/app` | agente | T08 | `/app` compila y muestra la navegación | pendiente |
 | T10 | Migrar Dashboard, Cursos, Curso y Lección con datos simulados | agente | T09 | Las cuatro rutas compilan; web pasa las cuatro comprobaciones | pendiente |
